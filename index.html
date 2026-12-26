@@ -83,6 +83,7 @@ section{padding:90px 0}
 .captura{border-radius:16px;overflow:hidden;border:1px solid rgba(255,196,77,.35);box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 60px rgba(255,196,77,.12)}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
 .mini .captura{border-color:var(--borde)}
+.mini .captura:first-child{grid-column:1/-1}
 
 /* Precios */
 .precios{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:920px;margin-inline:auto}
@@ -162,7 +163,7 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </a>
         <a class="boton oro" href="#precios">♛ Ver Premium</a>
       </div>
-      <p class="nota">Versión 2.2 · menos de 1 MB · sin instalación · gasta menos de 1 % de CPU</p>
+      <p class="nota">Versión 3.1 · ocupa 1 MB · se actualiza sola · sin instalación · gasta menos de 1 % de CPU</p>
     </div>
     <div class="ventana">
       <div class="barra"><i></i><i></i><i></i></div>
@@ -182,7 +183,7 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="tarjeta"><div class="icono"><svg viewBox="0 0 20 20"><path d="M3 15a7 7 0 1 1 14 0"/><path d="M10 15l3.5-4.5"/></svg></div><h3 class="ancha">FPS reales</h3><p>Mide tus FPS y tirones de verdad en cualquier juego, con y sin modo juego, y te dice si te limita la gráfica o el procesador.</p></div>
       <div class="tarjeta"><div class="icono"><svg viewBox="0 0 20 20"><path d="M12 3l-6 9M4 17h9l3-5-6-1z"/></svg></div><h3 class="ancha">Limpieza</h3><p>Archivos temporales, restos de Windows Update y caché de navegadores. Nunca toca tus documentos ni partidas.</p></div>
       <div class="tarjeta"><div class="icono"><svg viewBox="0 0 20 20"><path d="M2.5 8a11 11 0 0 1 15 0M5.5 11a6.5 6.5 0 0 1 9 0"/><circle cx="10" cy="15" r="1.2"/></svg></div><h3 class="ancha">Mi conexión</h3><p>Descubre si el lag es de tu wifi o de internet, qué servidor te va mejor y qué DNS es más rápido.</p></div>
-      <div class="tarjeta"><div class="icono"><svg viewBox="0 0 20 20"><path d="M3 10h3l2-5 4 10 2-5h3"/></svg></div><h3 class="ancha">Ligero de verdad</h3><p>Un optimizador que no te come el PC: menos de 1 % de CPU y se duerme junto al reloj cuando no lo usas.</p></div>
+      <div class="tarjeta"><div class="icono"><svg viewBox="0 0 20 20"><path d="M3 10h3l2-5 4 10 2-5h3"/></svg></div><h3 class="ancha">Windows ligero</h3><p>Fuera anuncios, widgets y lo que no usas, y botones para reparar Windows. Y Brío no te come el PC: menos de 1 % de CPU.</p></div>
     </div>
   </div>
 </section>
@@ -194,6 +195,9 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2 class="titulo ancha">Brío <span class="dorado">Premium</span></h2>
       <p class="sub" style="margin-bottom:30px">Más mejoras mientras juegas, todo automático y Brío entero en dorado. Pago único: sin suscripciones.</p>
       <ul class="lista">
+        <li><div class="check">✓</div><div><b>Cazatirones</b><span>Cuando el juego se atasca, te dice qué pasaba en tu PC en ese segundo y cómo evitarlo.</span></div></li>
+        <li><div class="check">✓</div><div><b>Laboratorio</b><span>Quita y pone un ajuste mientras juegas y te dice si de verdad te da FPS.</span></div></li>
+        <li><div class="check">✓</div><div><b>Gráficos con un clic</b><span>Fortnite y Minecraft Java listos para ir fluidos, y NVIDIA a máximo rendimiento en tus juegos.</span></div></li>
         <li><div class="check">✓</div><div><b>RAM inteligente y temporizador a 0,5 ms</b><span>Menos tirones cuando la RAM se agota y fotogramas más regulares.</span></div></li>
         <li><div class="check">✓</div><div><b>Conexión sin frenos</b><span>Wifi y tarjeta de red sin ahorro de energía, red sin límites para juegos y descargas de Windows en pausa mientras juegas.</span></div></li>
         <li><div class="check">✓</div><div><b>Contador avanzado</b><span>1 % bajo, ping en directo y gráfica de tirones encima del juego.</span></div></li>
@@ -205,8 +209,10 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="captura"><img src="img/premium.webp" alt="Página de Brío Premium" width="960" height="700" loading="lazy"></div>
       <div class="mini">
         <div class="captura"><img src="img/contador.webp" alt="Contador avanzado con gráfica de tirones" width="500" height="248" loading="lazy"></div>
+        <div class="captura"><img src="img/cazatirones.webp" alt="Cazatirones con una partida de ejemplo" width="960" height="700" loading="lazy"></div>
         <div class="captura"><img src="img/fps.webp" alt="Medir FPS con informe con y sin Brío" width="960" height="700" loading="lazy"></div>
       </div>
+      <p class="nota" style="margin-top:12px">Imágenes con datos de ejemplo.</p>
     </div>
   </div>
 </section>
@@ -228,6 +234,7 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li>Revisión del PC con nota</li>
           <li>FPS reales y tirones</li>
           <li>Limpieza y análisis del disco</li>
+          <li>Windows ligero y reparación de Windows</li>
           <li>Diagnóstico de conexión y DNS</li>
           <li>Contador de FPS en pantalla</li>
           <li>Todo se puede deshacer</li>
@@ -239,7 +246,9 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div class="precio dorado">3,95 €<small>pago único</small></div>
         <p class="desc">Todo lo de la versión gratis, y además:</p>
         <ul>
-          <li>15 mejoras extra de rendimiento y conexión</li>
+          <li>Cazatirones y Laboratorio de ajustes</li>
+          <li>Gráficos de Fortnite y Minecraft con un clic</li>
+          <li>Más de 15 mejoras extra de rendimiento y conexión</li>
           <li>Contador avanzado con gráfica de tirones</li>
           <li>Modo streamer para directos</li>
           <li>Modo juego automático y perfiles por juego</li>
@@ -275,7 +284,7 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <details><summary>¿Cuántos FPS voy a ganar?</summary><p>Depende de tu PC: en uno que ya está bien configurado, poco; en uno con el plan «Equilibrado», programas de fondo o la pantalla a 60 Hz, bastante más. Por eso Brío mide tus FPS de verdad, con y sin modo juego, en vez de prometerte un número.</p></details>
     <details><summary>Windows dice «Windows protegió su PC». ¿Qué hago?</summary><p>Sale con apps nuevas que aún no tienen firma de pago. Pulsa «Más información» y luego «Ejecutar de todas formas». Brío pide permiso de administrador porque cambia ajustes de Windows.</p></details>
     <details><summary>¿Hay que instalar algo?</summary><p>No. Descomprime el .zip y abre Brío.exe. Necesita Windows 10 u 11 (ya trae todo lo que hace falta).</p></details>
-    <details><summary>¿Brío envía mis datos a algún sitio?</summary><p>No. Todo lo que mide se queda en tu PC. Solo se conecta a internet para medir tu ping cuando tú lo pides o mientras juegas.</p></details>
+    <details><summary>¿Brío envía mis datos a algún sitio?</summary><p>No. Todo lo que mide se queda en tu PC. Solo se conecta a internet para medir tu conexión (cuando tú lo pides o mientras juegas) y para mirar si hay una versión nueva, y eso lo puedes apagar.</p></details>
     <details><summary>¿Premium es una suscripción?</summary><p>No: pagas una vez y es tuyo. Las mejoras que lleguen después también se desbloquean con la misma clave.</p></details>
   </div>
 </section>
