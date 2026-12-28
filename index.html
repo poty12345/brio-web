@@ -139,17 +139,6 @@ section{padding:90px 0}
 [role=tabpanel]{animation:entrar .45s cubic-bezier(.2,.7,.2,1)}
 @keyframes entrar{from{opacity:0;transform:translateY(14px)}}
 
-/* Provoca un tirón */
-.pista{position:relative;height:74px;border-radius:16px;margin-top:12px;overflow:hidden;border:1px solid var(--borde);background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(255,255,255,.035) 58px 60px),#101318;transition:border-color .2s,box-shadow .2s}
-.pista>span{position:absolute;left:16px;top:9px;font-size:12.5px;font-weight:700;color:var(--gris)}
-.pista i{position:absolute;left:0;bottom:11px;width:34px;height:34px;border-radius:11px;background:linear-gradient(180deg,#5cf2bd,var(--verde2));box-shadow:-26px 0 34px -6px rgba(46,230,166,.55);display:grid;place-items:center;will-change:transform}
-.pista i svg{width:18px;height:18px;fill:#05150f}
-.pista.mal{border-color:#ff7b7b;box-shadow:0 0 40px rgba(255,123,123,.25)}
-.pista.mal i{background:linear-gradient(180deg,#ff9d9d,#e05555);box-shadow:none}
-.registro{margin-top:16px;min-height:62px;padding:12px 16px;border-radius:14px;background:#12151a;border:1px solid var(--borde);display:grid;align-content:center;font-size:15px}
-.registro b{color:var(--oro)}
-.registro span{color:var(--gris);font-size:14px}
-button.boton{font-family:inherit;cursor:pointer;border:0}
 
 /* Teclas */
 .teclado{display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center}
@@ -319,23 +308,6 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="tarjeta ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 8a11 11 0 0 1 15 0M5.5 11a6.5 6.5 0 0 1 9 0"/><circle cx="10" cy="15" r="1.2"/></svg></div><h3 class="ancha">Mi conexión</h3><p>Descubre si el lag es de tu wifi o de internet, y qué DNS te va más rápido.</p></div>
       <div class="tarjeta ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16C3 8 8 3 17 3c0 9-5 14-13 13zM4 16l7-7"/></svg></div><h3 class="ancha">Windows ligero</h3><p>Fuera anuncios, widgets y lo que no usas. Limpia archivos basura sin tocar tus documentos.</p></div>
       <div class="tarjeta ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/></svg></div><h3 class="ancha">Perfiles y directo</h3><p>Cada juego con lo suyo, y prioridad para OBS y TikTok LIVE Studio cuando haces directo.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="tiron" style="padding-top:20px">
-  <div class="cont dos">
-    <div>
-      <div class="raya oro"></div>
-      <h2 class="titulo ancha">Provoca <span class="dorado">un tirón</span></h2>
-      <p class="sub" style="margin-bottom:28px">Tus FPS pueden ser altos y aun así notar parones. Pulsa y mira cómo se siente uno: Cazatirones busca qué lo causó.</p>
-      <button class="boton oro" type="button" id="provocar">Provocar un tirón</button>
-    </div>
-    <div>
-      <div class="pista"><span>Fluido</span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 2 4.5 11.5h5L8.5 18l7-9.5h-5z"/></svg></i></div>
-      <div class="pista" id="pista"><span>Tu partida</span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 2 4.5 11.5h5L8.5 18l7-9.5h-5z"/></svg></i></div>
-      <div class="registro" id="registro" aria-live="polite"><span>Todo va bien. Ningún tirón todavía.</span></div>
-      <p class="nota" style="margin-top:12px">Simulación con ejemplos de lo que Cazatirones puede detectar.</p>
     </div>
   </div>
 </section>
@@ -557,27 +529,6 @@ function mientrasSeVe(el,f){let id=0;const o=new IntersectionObserver(l=>{const 
       filas[i].querySelector("em").textContent="Probando…";est.textContent=`Probando el ajuste ${i+1} de 4: lo quita y lo pone`;fps.textContent=(p*4%2<1?205:i===1?191:i===2?205:209)+(t%3);if(p>=1)fin(i)}
     else final();
     t=(t+1)%(ANTES+PASO*4+ESPERA);
-  });
-})();
-// Provoca un tirón: la pista de abajo se congela y luego salta, como en el juego
-(function(){
-  const pistas=[...document.querySelectorAll(".pista")],mal=document.getElementById("pista"),reg=document.getElementById("registro"),b=document.getElementById("provocar");
-  const causas=[["Un programa de fondo","Se puso a trabajar justo en ese momento."],["Memoria casi llena","Windows tuvo que usar el disco."],["Procesador caliente","Bajó su velocidad para enfriarse."],["Un controlador","Red, sonido o gráfica atascaron un núcleo."]];
-  let id=0,hasta=0,n=0,ancho=0;
-  const medir=()=>ancho=mal.clientWidth;
-  function mover(t){
-    const x=t*.26%(ancho+80)-50;
-    pistas.forEach(p=>{if(p!==mal||t>=hasta)p.querySelector("i").style.transform=`translateX(${x}px)`});
-    if(hasta&&t>=hasta){hasta=0;mal.classList.remove("mal")}
-    id=requestAnimationFrame(mover);
-  }
-  medir();addEventListener("resize",medir);
-  if(quieto)pistas.forEach(p=>p.querySelector("i").style.transform="translateX(120px)");
-  else new IntersectionObserver(l=>{const v=l[0].isIntersecting;if(v&&!id)id=requestAnimationFrame(mover);else if(!v){cancelAnimationFrame(id);id=0}}).observe(mal);
-  b.addEventListener("click",()=>{
-    const c=causas[n++%causas.length];mal.classList.add("mal");
-    if(quieto)setTimeout(()=>mal.classList.remove("mal"),700);else hasta=performance.now()+550;
-    reg.innerHTML=`<b>Tirón ${n}: ${c[0].toLowerCase()}</b><span>${c[1]}</span>`;
   });
 })();
 // Teclas: al elegir una orden se hunde su combinación
