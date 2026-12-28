@@ -140,6 +140,17 @@ section{padding:90px 0}
 @keyframes entrar{from{opacity:0;transform:translateY(14px)}}
 
 
+/* Todo a tope */
+.tope{padding-top:20px}
+.caja{display:grid;grid-template-columns:1fr 1.25fr;gap:50px;align-items:center;padding:48px;border-radius:28px;border:1px solid rgba(255,196,77,.3);background:radial-gradient(60% 90% at 0 0,rgba(255,196,77,.13),transparent 70%),radial-gradient(60% 90% at 100% 100%,rgba(46,230,166,.14),transparent 70%),#111418}
+.listas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.listas>div{padding:24px;border-radius:18px;background:rgba(10,12,15,.6);border:1px solid var(--borde)}
+.listas h3{margin:0 0 14px;font-size:17px}
+.listas ul{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:15px}
+.listas li{position:relative;padding-left:24px;color:#d5dae3}
+.listas li::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;border-radius:3px;background:var(--verde);box-shadow:0 0 12px rgba(46,230,166,.6)}
+.listas .oro li::before{background:var(--oro);box-shadow:0 0 12px rgba(255,196,77,.5)}
+
 /* Teclas */
 .teclado{display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center}
 .teclas{display:flex;gap:14px;align-items:flex-end}
@@ -203,10 +214,11 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .fija{display:none}
 @media (max-width:900px){
   nav{display:none}
-  .portada .cont,.dos,.precios,.recorrido,.teclado,.pasos,.mosaico{grid-template-columns:minmax(0,1fr)}
+  .portada .cont,.dos,.precios,.recorrido,.teclado,.caja,.listas,.pasos,.mosaico{grid-template-columns:minmax(0,1fr)}
   .tarjeta,.tarjeta.ancho{grid-column:auto}
   .dos,.recorrido,.teclado{gap:34px}
   .teclas{justify-content:center}
+  .caja{padding:28px 20px;gap:28px}
   .ventana{transform:none}
   .flota{left:12px;bottom:-60px;width:220px}
   .portada{padding:44px 0 100px}
@@ -252,7 +264,7 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <a class="boton principal" href="https://juanenri.itch.io/brio" target="_blank" rel="noopener">Comprar por 3,95 €</a>
         <a class="boton borde" href="Brio.zip" download>Ya tengo mi clave: descargar</a>
       </div>
-      <p class="nota">Versión 4.1 · ocupa 1 MB · sin instalación · se actualiza sola</p>
+      <p class="nota">Versión 4.2 · ocupa 1 MB · sin instalación · se actualiza sola</p>
     </div>
     <div class="escena" id="escena">
       <div class="ventana">
@@ -304,10 +316,26 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="tarjeta ancho ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 11h4l2-7 4 13 2-6h4"/></svg></div><h3 class="ancha">Cazatirones</h3><p>Cuando el juego se atasca, mira qué pasaba en tu PC en ese segundo: un programa, la memoria, el calor o un controlador.</p><svg class="dibujo" viewBox="0 0 600 92" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,70 10,73 20,68 30,68 40,73 50,70 60,67 70,72 80,71 90,67 100,70 110,73 120,68 130,69 140,73 150,69 160,67 170,72 180,50 190,14 200,50 210,72 220,68 230,69 240,73 250,69 260,68 270,73 280,71 290,67 300,71 310,72 320,67 330,70 340,73 350,68 360,68 370,73 380,70 390,67 400,72 410,72 420,67 430,50 440,14 450,50 460,68 470,73 480,70 490,67 500,72 510,71 520,67 530,71 540,73 550,68 560,69 570,73 580,69 590,67 600,72" fill="none" stroke="#2ee6a6" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="190" cy="14" r="5" fill="#ffc44d"/><circle cx="440" cy="14" r="5" fill="#ffc44d"/></svg></div>
       <div class="tarjeta ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 2 4.5 11.5h5L8.5 18l7-9.5h-5z"/></svg></div><h3 class="ancha">Modo juego</h3><p>Energía a tope, sin grabación de fondo y la pantalla a sus Hz máximos. Con un clic o solo al abrir un juego.</p></div>
       <div class="tarjeta ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l6.5 2.5v5c0 4.5-3.5 7-6.5 8.5-3-1.5-6.5-4-6.5-8.5v-5z"/><path d="M7 10l2 2 4-4"/></svg></div><h3 class="ancha">Revisión del PC</h3><p>Encuentra RAM lenta, un monitor mal enchufado o drivers viejos, y te explica cómo arreglarlo.</p></div>
-      <div class="tarjeta ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="2"/><path d="M7 17h6M10 13.5V17"/></svg></div><h3 class="ancha">Gráficos con un clic</h3><p>Fortnite, Counter-Strike 2 y Minecraft Java listos para ir fluidos. Guarda los tuyos para volver.</p></div>
-      <div class="tarjeta ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 8a11 11 0 0 1 15 0M5.5 11a6.5 6.5 0 0 1 9 0"/><circle cx="10" cy="15" r="1.2"/></svg></div><h3 class="ancha">Mi conexión</h3><p>Descubre si el lag es de tu wifi o de internet, y qué DNS te va más rápido.</p></div>
+      <div class="tarjeta ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="2"/><path d="M7 17h6M10 13.5V17"/></svg></div><h3 class="ancha">NVIDIA a punto</h3><p>Máximo rendimiento, texturas más rápidas y menos retraso al apuntar. Solo en tus juegos, no en el escritorio.</p></div>
+      <div class="tarjeta ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 8a11 11 0 0 1 15 0M5.5 11a6.5 6.5 0 0 1 9 0"/><circle cx="10" cy="15" r="1.2"/></svg></div><h3 class="ancha">Menos ping</h3><p>Tu wifi no busca otras redes mientras juegas, elige antes la de 5 GHz y pone tus juegos por delante de las descargas.</p></div>
       <div class="tarjeta ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16C3 8 8 3 17 3c0 9-5 14-13 13zM4 16l7-7"/></svg></div><h3 class="ancha">Windows ligero</h3><p>Fuera anuncios, widgets y lo que no usas. Limpia archivos basura sin tocar tus documentos.</p></div>
       <div class="tarjeta ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/></svg></div><h3 class="ancha">Perfiles y directo</h3><p>Cada juego con lo suyo, y prioridad para OBS y TikTok LIVE Studio cuando haces directo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tope" class="tope">
+  <div class="cont">
+    <div class="caja ver">
+      <div>
+        <div class="raya oro"></div>
+        <h2 class="titulo ancha">Todo <span class="dorado">a tope</span></h2>
+        <p class="sub" style="margin-bottom:0">Un botón enciende todo lo que puede subir tus FPS o bajar tu ping en tu PC. Luego el Afinador apaga lo que reste. Y se quita con el mismo botón.</p>
+      </div>
+      <div class="listas">
+        <div><h3 class="ancha verde">Más FPS</h3><ul><li>Procesador sin bajar la velocidad</li><li>Núcleos siempre despiertos</li><li>NVIDIA a máximo rendimiento</li><li>Programas de fondo, en segundo plano de verdad</li></ul></div>
+        <div><h3 class="ancha dorado">Menos ping</h3><ul class="oro"><li>Wifi sin buscar otras redes</li><li>Tarjeta de red sin ahorro ni esperas</li><li>Tus juegos, los primeros en la red</li><li>Descargas de Windows en pausa</li></ul></div>
+      </div>
     </div>
   </div>
 </section>
@@ -367,13 +395,14 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <p class="desc">Con las actualizaciones incluidas.</p>
         <ul>
           <li>Modo juego con un clic, o automático al abrir un juego</li>
-          <li>Más de 25 ajustes de rendimiento y conexión</li>
+          <li>Todo a tope: un botón para exprimir FPS y ping</li>
+          <li>Más de 30 ajustes para subir FPS y bajar el ping</li>
           <li>FPS reales, contador en pantalla y resumen de cada partida</li>
           <li>Afinador: apaga lo que en tu PC resta FPS</li>
           <li>Cazatirones con causas y consejos</li>
-          <li>Gráficos de Fortnite, CS2 y Minecraft con un clic</li>
           <li>Revisión del PC, limpieza y Windows ligero</li>
-          <li>Diagnóstico de conexión y DNS</li>
+          <li>Wifi, tarjeta de red y DNS: menos ping y menos saltos</li>
+          <li>NVIDIA: rendimiento, texturas y baja latencia</li>
           <li>Modo streamer y perfiles por juego</li>
           <li>Todo se puede deshacer</li>
         </ul>
@@ -405,7 +434,7 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <details><summary>¿Cuántos FPS voy a ganar?</summary><p>Depende de tu PC: en uno potente o ya bien configurado puede que nada, y algún ajuste puede incluso restar; en uno con el plan «Equilibrado», programas de fondo o la pantalla a 60 Hz, bastante más. Por eso Brío mide tus FPS de verdad, con y sin modo juego, en vez de prometerte un número. Y con «Afinar mi juego» encuentra qué ajuste no te ayuda y lo apaga.</p></details>
     <details><summary>Windows dice «Windows protegió su PC». ¿Qué hago?</summary><p>Sale con apps nuevas que aún no tienen firma de pago. Pulsa «Más información» y luego «Ejecutar de todas formas». Brío pide permiso de administrador porque cambia ajustes de Windows.</p></details>
     <details><summary>¿Hay que instalar algo?</summary><p>No. Descomprime el .zip y abre Brío.exe. Necesita Windows 10 u 11 (ya trae todo lo que hace falta).</p></details>
-    <details><summary>¿Brío envía mis datos a algún sitio?</summary><p>No. Todo lo que mide se queda en tu PC. Solo se conecta a internet para medir tu conexión (cuando tú lo pides o mientras juegas) y para mirar si hay una versión nueva, y eso lo puedes apagar.</p></details>
+    <details><summary>¿Brío envía mis datos a algún sitio?</summary><p>No. Todo lo que mide se queda en tu PC. Mientras juegas no envía nada. Solo se conecta para mirar si hay una versión nueva, y eso lo puedes apagar, o para probar qué DNS va más rápido cuando tú lo pides.</p></details>
     <details><summary>¿Es una suscripción?</summary><p>No: pagas una vez y es tuyo. Las mejoras que lleguen después funcionan con la misma clave.</p></details>
     <details><summary>¿Hay versión gratis o de prueba?</summary><p>No. Brío es de pago y viene completo. Sin una clave solo se abre la pantalla para activarlo.</p></details>
     <details><summary>Usaba la versión gratis. ¿Qué pasa ahora?</summary><p>Al actualizarse te pedirá una clave. Si no quieres comprarla, en esa misma pantalla puedes dejar Windows como estaba antes de usar Brío.</p></details>
