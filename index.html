@@ -93,20 +93,14 @@ p{text-wrap:pretty}
 .cinta span::after{content:"/";margin:0 22px;opacity:.4}
 @keyframes cinta{to{transform:translateX(-50%)}}
 
-/* Funciones: abanico de lamas inclinadas */
-.abanico{--k:76px;--a:minmax(0,1fr);display:flex;height:540px;padding-right:0;margin-inline:max(24px,calc((100vw - 1320px)/2))}
-.lama{--k:76px;position:relative;flex:1 1 0;min-width:0;border:0;padding:0;margin-right:calc(8px - var(--k));color:var(--texto);background:#1b1b1d;font-family:inherit;font-size:17px;text-align:left;cursor:pointer;overflow:hidden;clip-path:polygon(var(--k) 0,100% 0,calc(100% - var(--k)) 100%,0 100%);transition:flex-grow .5s cubic-bezier(.2,.8,.2,1),background-color .25s,color .25s}
-.lama:nth-child(even){background:#232326}
-.lama:last-child{margin-right:0}
-.lama.abierta{flex-grow:2.9;background:var(--ama);color:var(--tinta)}
-.lama:focus-visible{outline:none}
-.lama:focus-visible .tit{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
-.lama svg{position:absolute;left:92px;top:40px;width:290px;color:var(--ama);transform:scale(.34);transform-origin:0 0;transition:transform .5s cubic-bezier(.2,.8,.2,1),color .25s;overflow:visible}
-.lama.abierta svg{transform:none;color:var(--tinta)}
-.lama .tit{position:absolute;left:44px;bottom:40px;font-size:64px;line-height:.9;transform:scale(.56);transform-origin:0 100%;transition:transform .5s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
-.lama.abierta .tit{transform:translate(22px,-112px)}
-.lama .txt{position:absolute;left:40px;bottom:34px;width:370px;font-size:17px;line-height:1.5;opacity:0;transition:opacity .12s}
-.lama.abierta .txt{opacity:1;transition:opacity .3s .22s}
+/* Funciones: seis paneles fijos, todo a la vista */
+.abanico{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lama{background:#1b1b1d;padding:34px 34px 38px}
+.lama svg{display:block;height:64px;width:86px;color:var(--ama);overflow:visible}
+.lama h3{font-size:38px;margin:26px 0 12px}
+.lama p{margin:0;font-size:17px;line-height:1.5;color:#c9c8c2}
+.lama:first-child{background:var(--ama);color:var(--tinta)}
+.lama:first-child svg,.lama:first-child p{color:var(--tinta)}
 
 /* Todo a tope: dos carriles */
 .tope{padding-bottom:0}
@@ -222,7 +216,6 @@ footer{color:#8c8b86;font-size:14.5px;overflow:hidden}
 footer .cont{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:28px}
 footer .fin{font-size:37vw;line-height:.72;text-align:center;color:var(--ama);margin:0 0 -4vw;white-space:nowrap;letter-spacing:-.01em;user-select:none}
 .fija{display:none}
-@media (max-width:1400px){.lama{--k:56px}.lama.abierta{flex-grow:2.4}.lama .tit{left:30px;transform:scale(.46)}.lama svg{left:66px;transform:scale(.3)}.lama .txt{left:30px;width:290px}}
 @media (max-width:1080px){
   nav{display:none}
   header .boton{margin-left:auto}
@@ -234,14 +227,7 @@ footer .fin{font-size:37vw;line-height:.72;text-align:center;color:var(--ama);ma
   .portada h1{font-size:clamp(56px,20.5vw,170px);margin-bottom:20px}
   .motor{justify-self:center;width:min(100%,440px)}
   .motor b{font-size:min(15vw,72px)}
-  .abanico{flex-direction:column;height:auto;gap:8px;margin-inline:0}
-  .lama{--k:0px;flex:none;height:88px;margin:0;clip-path:none;transition:height .4s cubic-bezier(.2,.8,.2,1),background-color .25s,color .25s}
-  .lama.abierta{height:400px}
-  .lama svg{left:auto;right:24px;top:18px;width:min(240px,62vw);transform:scale(.3);transform-origin:100% 0}
-  .lama .tit{left:24px;bottom:26px;font-size:56px;transform:scale(.58)}
-  .lama .tit br{display:none}
-  .lama.abierta .tit{transform:translate(0,-104px)}
-  .lama .txt{left:24px;right:24px;width:auto;bottom:22px;font-size:16px}
+  .abanico{grid-template-columns:repeat(2,minmax(0,1fr))}
   .carriles{grid-template-columns:minmax(0,1fr);background:none}
   .carriles::before{display:none}
   .carriles>div,.carriles>div:first-child,.carriles>div:last-child{padding:56px 24px}
@@ -252,7 +238,7 @@ footer .fin{font-size:37vw;line-height:.72;text-align:center;color:var(--ama);ma
   .demo{padding:24px;margin-inline:-24px}
   .escena::before{top:400px;height:240px}
   .pestañas{justify-content:start;flex-wrap:nowrap;overflow-x:auto;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}
-  .pestañas button{flex:none}
+  .pestañas button{flex:1 0 auto;padding-inline:16px}
   .recorrido .marco{border-width:5px}
   .recorrido .pie{grid-template-columns:minmax(0,1fr);gap:8px;padding:20px 0}
   .sobre{clip-path:polygon(0 44px,100% 0,100% calc(100% - 44px),0 100%);padding:104px 0}
@@ -269,6 +255,7 @@ footer .fin{font-size:37vw;line-height:.72;text-align:center;color:var(--ama);ma
   .fija.ya{transform:none;visibility:visible}
   .fija b{font:400 34px/1 var(--dorsal);color:var(--ama)}
 }
+@media (max-width:640px){.abanico{grid-template-columns:minmax(0,1fr);gap:8px;margin-inline:-24px}.lama{display:grid;grid-template-columns:62px 1fr;column-gap:20px;padding:24px}.lama svg{width:62px;height:46px}.lama h3{font-size:30px;margin:0 0 8px;align-self:center}.lama p{grid-column:2;font-size:16px}}
 @media (max-width:560px){.portada .botones .boton,.sobre .boton{width:100%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -278,7 +265,7 @@ footer .fin{font-size:37vw;line-height:.72;text-align:center;color:var(--ama);ma
 <header>
   <div class="cont">
     <a class="marca dorsal" href="#"><svg viewBox="0 0 86 84" aria-hidden="true"><path fill="#fd0" d="M19.2 10L45.2 10L56.0 38L59.6 24L85.8 0L66.6 74L42.6 74L30.4 44L26.2 60L0.0 84z"/></svg>Nitrak</a>
-    <nav><a href="#funciones">Funciones</a><a href="#afinador">Afinador</a><a href="#recorrido">La app</a><a href="#precios">Precio</a><a href="#preguntas">Preguntas</a></nav>
+    <nav><a href="#funciones">Funciones</a><a href="#recorrido">La app</a><a href="#preguntas">Preguntas</a></nav>
     <a class="boton peque" href="https://juanenri.itch.io/brio" target="_blank" rel="noopener">Comprar</a>
   </div>
 </header>
@@ -307,7 +294,7 @@ footer .fin{font-size:37vw;line-height:.72;text-align:center;color:var(--ama);ma
     <h2 class="dorsal">Una app. Todo tu PC.</h2>
     <p class="sub">Sin anuncios, sin cuentas, y los ajustes se pueden deshacer.</p>
   </div>
-  <div class="abanico" id="abanico"><button type="button" class="lama abierta" aria-expanded="true"><svg viewBox="0 0 290 215" aria-hidden="true"><g stroke="currentColor" stroke-width="9" fill="none"><line x1="74.8" y1="175.2" x2="50.8" y2="199.2"/><line x1="65.5" y1="163.8" x2="37.4" y2="183.0"/><line x1="58.4" y1="151.0" x2="27.2" y2="164.5"/><line x1="53.9" y1="137.0" x2="20.7" y2="144.4"/><line x1="52.0" y1="122.5" x2="18.1" y2="123.5"/><line x1="53.0" y1="107.8" x2="19.4" y2="102.5"/><line x1="56.6" y1="93.6" x2="24.6" y2="82.1"/><line x1="62.9" y1="80.3" x2="33.6" y2="63.0"/><line x1="71.5" y1="68.4" x2="46.0" y2="45.9"/><line x1="82.2" y1="58.4" x2="61.4" y2="31.5"/><line x1="94.6" y1="50.5" x2="79.2" y2="20.2"/><line x1="108.2" y1="45.1" x2="98.8" y2="12.4"/><line x1="122.7" y1="42.3" x2="119.5" y2="8.5"/><line x1="137.3" y1="42.3" x2="140.5" y2="8.5"/><line x1="151.8" y1="45.1" x2="161.2" y2="12.4"/><line x1="165.4" y1="50.5" x2="180.8" y2="20.2"/><line x1="177.8" y1="58.4" x2="198.6" y2="31.5"/><line x1="188.5" y1="68.4" x2="214.0" y2="45.9"/><line x1="197.1" y1="80.3" x2="226.4" y2="63.0"/><line x1="203.4" y1="93.6" x2="235.4" y2="82.1"/><line x1="207.0" y1="107.8" x2="240.6" y2="102.5"/><line x1="208.0" y1="122.5" x2="241.9" y2="123.5"/><line x1="206.1" y1="137.0" x2="239.3" y2="144.4"/><line x1="201.6" y1="151.0" x2="232.8" y2="164.5"/><line x1="194.5" y1="163.8" x2="222.6" y2="183.0"/><line x1="185.2" y1="175.2" x2="209.2" y2="199.2"/></g><path transform="translate(92 78) scale(.88)" fill="currentColor" d="M19.2 10L45.2 10L56.0 38L59.6 24L85.8 0L66.6 74L42.6 74L30.4 44L26.2 60L0.0 84z"/></svg><span class="tit dorsal">Modo <br>juego</span><span class="txt">Energía a tope, sin grabación de fondo y la pantalla a sus Hz máximos. Con un clic o solo, al abrir un juego.</span></button><button type="button" class="lama" aria-expanded="false"><svg viewBox="0 0 290 215" aria-hidden="true"><g fill="currentColor"><path d="M19 161h15l-11 44h-15z"/><path d="M49 145h15l-16 60h-15z"/><path d="M72 153h15l-14 52h-15z"/><path d="M104 125h15l-21 80h-15z"/><path d="M133 109h15l-25 96h-15z"/><path d="M156 117h15l-23 88h-15z"/><path d="M190 83h15l-32 122h-15z"/><path d="M222 55h15l-39 150h-15z"/><path d="M254 29h15l-46 176h-15z"/><path d="M284 9h15l-51 196h-15z"/></g></svg><span class="tit dorsal">FPS <br>reales</span><span class="txt">Mide tu juego con y sin modo juego y te dice cuánto cambia y qué te frena. Con contador en pantalla.</span></button><button type="button" class="lama" aria-expanded="false"><svg viewBox="0 0 290 215" aria-hidden="true"><path d="M4 120l22-70 22 118 20-140 22 150 20-96 18 52 16-30 14 16h140" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="miter"/></svg><span class="tit dorsal">Menos <br>ping</span><span class="txt">Tu wifi no busca otras redes mientras juegas, y tus juegos van por delante de las descargas de tu PC.</span></button><button type="button" class="lama" aria-expanded="false"><svg viewBox="0 0 290 215" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="10"><path d="M10 50h270v120H40V30"/><path d="M80 175v24h110v-24"/><circle cx="105" cy="110" r="36"/><circle cx="210" cy="110" r="36"/></g><g fill="currentColor"><path d="M105 78l9 26 25 6-25 8-9 26-8-26-26-8 26-6zM210 78l9 26 25 6-25 8-9 26-8-26-26-8 26-6z"/></g></svg><span class="tit dorsal">NVIDIA <br>a punto</span><span class="txt">Máximo rendimiento, texturas más rápidas y menos retraso al apuntar. Solo en tus juegos.</span></button><button type="button" class="lama" aria-expanded="false"><svg viewBox="0 0 290 215" aria-hidden="true"><path d="M4 160h90l22-20 26-122 30 180 18-52 12 14h84" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="miter"/><circle cx="142" cy="20" r="0" fill="currentColor"/></svg><span class="tit dorsal">Caza <br>tirones</span><span class="txt">Cuando el juego se atasca, mira qué pasaba en tu PC en ese segundo y te dice cómo evitarlo.</span></button><button type="button" class="lama" aria-expanded="false"><svg viewBox="0 0 290 215" aria-hidden="true"><g fill="currentColor"><path d="M18 20h46l-12 48h-46z"/><path d="M84 20h46l-12 48h-46z" opacity=".28"/><path d="M150 20h46l-12 48h-46z"/><path d="M216 20h46l-12 48h-46z"/><path d="M18 82h46l-12 48h-46z" opacity=".28"/><path d="M84 82h46l-12 48h-46z"/><path d="M150 82h46l-12 48h-46z" opacity=".28"/><path d="M216 82h46l-12 48h-46z" opacity=".28"/><path d="M18 144h46l-12 48h-46z"/><path d="M84 144h46l-12 48h-46z" opacity=".28"/><path d="M150 144h46l-12 48h-46z" opacity=".28"/><path d="M216 144h46l-12 48h-46z"/></g></svg><span class="tit dorsal">PC <br>ligero</span><span class="txt">Fuera anuncios, widgets y archivos basura. Y una revisión que encuentra RAM lenta o drivers viejos.</span></button></div>
+  <div class="cont"><ul class="abanico" id="abanico"><li class="lama"><svg viewBox="0 0 290 215" aria-hidden="true"><g stroke="currentColor" stroke-width="9" fill="none"><line x1="74.8" y1="175.2" x2="50.8" y2="199.2"/><line x1="65.5" y1="163.8" x2="37.4" y2="183.0"/><line x1="58.4" y1="151.0" x2="27.2" y2="164.5"/><line x1="53.9" y1="137.0" x2="20.7" y2="144.4"/><line x1="52.0" y1="122.5" x2="18.1" y2="123.5"/><line x1="53.0" y1="107.8" x2="19.4" y2="102.5"/><line x1="56.6" y1="93.6" x2="24.6" y2="82.1"/><line x1="62.9" y1="80.3" x2="33.6" y2="63.0"/><line x1="71.5" y1="68.4" x2="46.0" y2="45.9"/><line x1="82.2" y1="58.4" x2="61.4" y2="31.5"/><line x1="94.6" y1="50.5" x2="79.2" y2="20.2"/><line x1="108.2" y1="45.1" x2="98.8" y2="12.4"/><line x1="122.7" y1="42.3" x2="119.5" y2="8.5"/><line x1="137.3" y1="42.3" x2="140.5" y2="8.5"/><line x1="151.8" y1="45.1" x2="161.2" y2="12.4"/><line x1="165.4" y1="50.5" x2="180.8" y2="20.2"/><line x1="177.8" y1="58.4" x2="198.6" y2="31.5"/><line x1="188.5" y1="68.4" x2="214.0" y2="45.9"/><line x1="197.1" y1="80.3" x2="226.4" y2="63.0"/><line x1="203.4" y1="93.6" x2="235.4" y2="82.1"/><line x1="207.0" y1="107.8" x2="240.6" y2="102.5"/><line x1="208.0" y1="122.5" x2="241.9" y2="123.5"/><line x1="206.1" y1="137.0" x2="239.3" y2="144.4"/><line x1="201.6" y1="151.0" x2="232.8" y2="164.5"/><line x1="194.5" y1="163.8" x2="222.6" y2="183.0"/><line x1="185.2" y1="175.2" x2="209.2" y2="199.2"/></g><path transform="translate(92 78) scale(.88)" fill="currentColor" d="M19.2 10L45.2 10L56.0 38L59.6 24L85.8 0L66.6 74L42.6 74L30.4 44L26.2 60L0.0 84z"/></svg><h3 class="dorsal">Modo juego</h3><p>Energía a tope, sin grabación de fondo y la pantalla a sus Hz máximos. Con un clic o solo, al abrir un juego.</p></li><li class="lama"><svg viewBox="0 0 290 215" aria-hidden="true"><g fill="currentColor"><path d="M19 161h15l-11 44h-15z"/><path d="M49 145h15l-16 60h-15z"/><path d="M72 153h15l-14 52h-15z"/><path d="M104 125h15l-21 80h-15z"/><path d="M133 109h15l-25 96h-15z"/><path d="M156 117h15l-23 88h-15z"/><path d="M190 83h15l-32 122h-15z"/><path d="M222 55h15l-39 150h-15z"/><path d="M254 29h15l-46 176h-15z"/><path d="M284 9h15l-51 196h-15z"/></g></svg><h3 class="dorsal">FPS reales</h3><p>Mide tu juego con y sin modo juego y te dice cuánto cambia y qué te frena. Con contador en pantalla.</p></li><li class="lama"><svg viewBox="0 0 290 215" aria-hidden="true"><path d="M4 120l22-70 22 118 20-140 22 150 20-96 18 52 16-30 14 16h140" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="miter"/></svg><h3 class="dorsal">Menos ping</h3><p>Tu wifi no busca otras redes mientras juegas, y tus juegos van por delante de las descargas de tu PC.</p></li><li class="lama"><svg viewBox="0 0 290 215" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="10"><path d="M10 50h270v120H40V30"/><path d="M80 175v24h110v-24"/><circle cx="105" cy="110" r="36"/><circle cx="210" cy="110" r="36"/></g><g fill="currentColor"><path d="M105 78l9 26 25 6-25 8-9 26-8-26-26-8 26-6zM210 78l9 26 25 6-25 8-9 26-8-26-26-8 26-6z"/></g></svg><h3 class="dorsal">NVIDIA a punto</h3><p>Máximo rendimiento, texturas más rápidas y menos retraso al apuntar. Solo en tus juegos.</p></li><li class="lama"><svg viewBox="0 0 290 215" aria-hidden="true"><path d="M4 160h90l22-20 26-122 30 180 18-52 12 14h84" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="miter"/><circle cx="142" cy="20" r="0" fill="currentColor"/></svg><h3 class="dorsal">Cazatirones</h3><p>Cuando el juego se atasca, mira qué pasaba en tu PC en ese segundo y te dice cómo evitarlo.</p></li><li class="lama"><svg viewBox="0 0 290 215" aria-hidden="true"><g fill="currentColor"><path d="M18 20h46l-12 48h-46z"/><path d="M84 20h46l-12 48h-46z" opacity=".28"/><path d="M150 20h46l-12 48h-46z"/><path d="M216 20h46l-12 48h-46z"/><path d="M18 82h46l-12 48h-46z" opacity=".28"/><path d="M84 82h46l-12 48h-46z"/><path d="M150 82h46l-12 48h-46z" opacity=".28"/><path d="M216 82h46l-12 48h-46z" opacity=".28"/><path d="M18 144h46l-12 48h-46z"/><path d="M84 144h46l-12 48h-46z" opacity=".28"/><path d="M150 144h46l-12 48h-46z" opacity=".28"/><path d="M216 144h46l-12 48h-46z"/></g></svg><h3 class="dorsal">PC ligero</h3><p>Fuera anuncios, widgets y archivos basura. Y una revisión que encuentra RAM lenta o drivers viejos.</p></li></ul></div>
 </section>
 
 <section id="tope" class="tope">
@@ -347,7 +334,7 @@ footer .fin{font-size:37vw;line-height:.72;text-align:center;color:var(--ama);ma
 <section id="recorrido" class="escena">
   <div class="cont">
     <div class="cab2"><h2 class="dorsal">Mírala por dentro</h2><p class="sub">Capturas reales de la app, con datos de ejemplo.</p></div>
-    <div class="pestañas" role="tablist" aria-label="Páginas de Nitrak"><button role="tab" id="t-inicio" aria-controls="p-inicio" aria-selected="true">Inicio</button><button role="tab" id="t-afinar" aria-controls="p-afinar" aria-selected="false" tabindex=-1>Afinar mi juego</button><button role="tab" id="t-fps" aria-controls="p-fps" aria-selected="false" tabindex=-1>Medir FPS</button><button role="tab" id="t-tirones" aria-controls="p-tirones" aria-selected="false" tabindex=-1>Cazatirones</button></div>
+    <div class="pestañas" role="tablist" aria-label="Páginas de Nitrak"><button role="tab" id="t-inicio" aria-controls="p-inicio" aria-selected="true">Inicio</button><button role="tab" id="t-afinar" aria-controls="p-afinar" aria-selected="false" tabindex=-1>Afinar</button><button role="tab" id="t-fps" aria-controls="p-fps" aria-selected="false" tabindex=-1>FPS</button><button role="tab" id="t-tirones" aria-controls="p-tirones" aria-selected="false" tabindex=-1>Tirones</button></div>
     <div class="recorrido" role="tabpanel" id="p-inicio" aria-labelledby="t-inicio"><div class="marco"><img src="img/menu.webp" alt="Pantalla de inicio de Nitrak con el modo juego puesto" width="1000" height="720" loading="lazy"></div><div class="pie"><h3 class="dorsal">Todo a la vista</h3><p>El botón del modo juego y tu procesador, tu gráfica NVIDIA y tu memoria en directo.</p></div></div><div class="recorrido" role="tabpanel" id="p-afinar" aria-labelledby="t-afinar" hidden><div class="marco"><img src="img/afinar.webp" alt="Página Afinar mi juego con un ajuste apagado" width="1000" height="720" loading="lazy"></div><div class="pie"><h3 class="dorsal">Qué te sirve y qué no</h3><p>Cada ajuste con sus FPS sin él y con él. Lo que resta se apaga, y lo puedes volver a encender.</p></div></div><div class="recorrido" role="tabpanel" id="p-fps" aria-labelledby="t-fps" hidden><div class="marco"><img src="img/fps.webp" alt="Página Medir FPS con la comparación sin y con modo juego" width="1000" height="720" loading="lazy"></div><div class="pie"><h3 class="dorsal">Números que se entienden</h3><p>FPS de media y en los peores momentos, si aprovechas tu pantalla y qué te frena.</p></div></div><div class="recorrido" role="tabpanel" id="p-tirones" aria-labelledby="t-tirones" hidden><div class="marco"><img src="img/cazatirones.webp" alt="Página Cazatirones con una partida de ejemplo" width="1000" height="720" loading="lazy"></div><div class="pie"><h3 class="dorsal">El culpable, con nombre</h3><p>Qué coincidió con cada tirón, cuántas veces y qué puedes hacer para evitarlo.</p></div></div>
   </div>
 </section>
@@ -483,11 +470,6 @@ const quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
   medir();addEventListener("resize",()=>{medir();pintar()});
   if(quieto){aguja=.13;pintar();return}
   new IntersectionObserver(l=>{const s=l[0].isIntersecting;if(s&&!id){ant=performance.now();id=requestAnimationFrame(paso)}else if(!s){cancelAnimationFrame(id);id=0}}).observe(caja);
-})();
-// Abanico de funciones: se abre la que señalas, tocas o eliges con el teclado
-(function(){
-  const l=[...document.querySelectorAll(".lama")],abrir=x=>l.forEach(o=>{const s=o===x;o.classList.toggle("abierta",s);o.setAttribute("aria-expanded",s)});
-  l.forEach(x=>{x.addEventListener("click",()=>abrir(x));x.addEventListener("focus",()=>{if(x.matches(":focus-visible"))abrir(x)});x.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&innerWidth>1080)abrir(x)})});
 })();
 // Solo se mueve lo que se está viendo: así la web tampoco gasta de más
 function mientrasSeVe(el,f){let id=0;const o=new IntersectionObserver(l=>{const s=l[0].isIntersecting;if(s&&!id)id=setInterval(()=>{if(!document.hidden)f()},100);else if(!s){clearInterval(id);id=0}});o.observe(el)}
