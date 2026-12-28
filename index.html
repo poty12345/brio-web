@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brío · Optimizador gaming para Windows</title>
-<meta name="description" content="Brío pone tu PC a punto para jugar con un clic: modo juego, revisión del PC, FPS reales, limpieza y conexión. Gratis, con versión Premium de pago único.">
+<meta name="description" content="Brío pone tu PC a punto para jugar con un clic: modo juego, revisión del PC, FPS reales, limpieza y conexión. Pago único de 3,95 €, sin suscripciones.">
 <meta property="og:title" content="Brío · Optimizador gaming para Windows">
-<meta property="og:description" content="Un clic antes de jugar y Brío se encarga del resto. Gratis para Windows 10 y 11.">
-<meta property="og:image" content="img/menu-premium.webp">
+<meta property="og:description" content="Un clic antes de jugar y Brío se encarga del resto. Para Windows 10 y 11.">
+<meta property="og:image" content="img/menu.webp">
 <link rel="icon" href="favicon.ico">
 <style>
 @font-face{font-family:"Archivo X";src:url(letra/archivo-ancha.woff2) format("woff2");font-weight:800 900;font-stretch:125%;font-display:swap}
@@ -72,7 +72,7 @@ section{padding:90px 0}
 .tarjeta h3{font-size:15px;margin:0 0 8px}
 .tarjeta p{color:var(--gris);margin:0;font-size:15px}
 
-/* Premium */
+/* Sección dorada */
 .premium{background:radial-gradient(50% 70% at 20% 30%,rgba(255,196,77,.1),transparent 70%),linear-gradient(180deg,#0b0d10,#0d0f0c 50%,#0b0d10)}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .lista{list-style:none;padding:0;margin:0;display:grid;gap:14px}
@@ -89,7 +89,7 @@ section{padding:90px 0}
 .precios{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:920px;margin-inline:auto}
 .plan{border-radius:22px;padding:34px;background:#14171c;border:1px solid var(--borde);display:flex;flex-direction:column}
 .plan.top{position:relative;background:linear-gradient(180deg,#1f1a0e,#14140f 45%,#12161a);border:1px solid rgba(255,196,77,.5);box-shadow:0 0 60px rgba(255,196,77,.12)}
-.plan.top::before{content:"EL MÁS COMPLETO";position:absolute;top:-13px;left:34px;padding:4px 12px;border-radius:99px;font:900 11px/1.6 var(--ancha);font-stretch:125%;letter-spacing:.05em;background:linear-gradient(180deg,var(--oro-claro),var(--oro));color:#281a04}
+.plan.top::before{content:"TODO INCLUIDO";position:absolute;top:-13px;left:34px;padding:4px 12px;border-radius:99px;font:900 11px/1.6 var(--ancha);font-stretch:125%;letter-spacing:.05em;background:linear-gradient(180deg,var(--oro-claro),var(--oro));color:#281a04}
 .plan h3{font-size:22px;margin:0 0 6px}
 .precio{font:900 52px/1 var(--ancha);font-stretch:125%;margin:18px 0 4px}
 .precio small{font:600 15px "Segoe UI",system-ui,sans-serif;color:var(--gris);margin-left:6px;letter-spacing:0}
@@ -143,8 +143,8 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="logo"><svg viewBox="0 0 20 24"><path d="M12 0 2 14h7l-2 10 11-15h-7z" fill="#05150f"/></svg></div>
       <span class="ancha">Brío</span>
     </a>
-    <nav><a href="#funciones">Funciones</a><a href="#premium">Premium</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav>
-    <a class="boton principal pequeño" href="Brio.zip" download>Descargar gratis</a>
+    <nav><a href="#funciones">Funciones</a><a href="#mas">Y más</a><a href="#precios">Precio</a><a href="#preguntas">Preguntas</a></nav>
+    <a class="boton principal pequeño" href="https://juanenri.itch.io/brio" target="_blank" rel="noopener">Comprar</a>
   </div>
 </header>
 
@@ -152,22 +152,19 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <canvas id="puntos" aria-hidden="true"></canvas>
   <div class="cont">
     <div>
-      <span class="etiqueta">⚡ GRATIS · WINDOWS 10 Y 11</span>
+      <span class="etiqueta">⚡ PAGO ÚNICO · WINDOWS 10 Y 11</span>
       <h1 class="ancha">Brío</h1>
       <div class="frase ancha" id="frase" aria-live="off"><span>Más</span> <span class="verde">FPS</span></div>
       <p class="intro">Un clic antes de jugar y Brío pone Windows a punto: cierra lo que sobra, mide tus FPS reales y te dice qué te frena. Todo se puede deshacer.</p>
       <div class="botones">
-        <a class="boton principal" href="Brio.zip" download>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
-          Descargar gratis
-        </a>
-        <a class="boton oro" href="#precios">♛ Ver Premium</a>
+        <a class="boton principal" href="https://juanenri.itch.io/brio" target="_blank" rel="noopener">Comprar por 3,95 €</a>
+        <a class="boton borde" href="Brio.zip" download>Ya tengo mi clave: descargar</a>
       </div>
-      <p class="nota">Versión 3.1 · ocupa 1 MB · se actualiza sola · sin instalación · gasta menos de 1 % de CPU</p>
+      <p class="nota">Versión 4.0 · ocupa 1 MB · se actualiza sola · sin instalación · gasta menos de 1 % de CPU</p>
     </div>
     <div class="ventana">
       <div class="barra"><i></i><i></i><i></i></div>
-      <img src="img/menu-premium.webp" alt="Menú principal de Brío" width="960" height="700">
+      <img src="img/menu.webp" alt="Menú principal de Brío" width="960" height="700">
     </div>
   </div>
 </div>
@@ -176,7 +173,7 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="cont">
     <div class="raya"></div>
     <h2 class="titulo ancha">Todo lo que <span class="verde">necesitas</span></h2>
-    <p class="sub">La versión gratis ya trae lo importante. Sin anuncios, sin cuentas y sin promesas raras: solo ajustes que sirven de verdad.</p>
+    <p class="sub">Todo viene en la misma app. Sin anuncios, sin cuentas y sin promesas raras.</p>
     <div class="rejilla">
       <div class="tarjeta"><div class="icono"><svg viewBox="0 0 20 20"><path d="M11.5 2 4.5 11.5h5L8.5 18l7-9.5h-5z"/></svg></div><h3 class="ancha">Modo juego</h3><p>Plan de energía a tope, sin grabación de fondo de Xbox, prioridad alta para tu juego y la pantalla a sus Hz máximos.</p></div>
       <div class="tarjeta"><div class="icono"><svg viewBox="0 0 20 20"><path d="M10 2l6.5 2.5v5c0 4.5-3.5 7-6.5 8.5-3-1.5-6.5-4-6.5-8.5v-5z"/><path d="M7 10l2 2 4-4"/></svg></div><h3 class="ancha">Revisión del PC</h3><p>Busca lo que te quita FPS (RAM lenta, monitor mal enchufado, drivers viejos…) y te dice cómo arreglarlo.</p></div>
@@ -188,12 +185,12 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="premium" class="premium">
+<section id="mas" class="premium">
   <div class="cont dos">
     <div>
       <div class="raya oro"></div>
-      <h2 class="titulo ancha">Brío <span class="dorado">Premium</span></h2>
-      <p class="sub" style="margin-bottom:30px">Más mejoras mientras juegas, todo automático y Brío entero en dorado. Pago único: sin suscripciones.</p>
+      <h2 class="titulo ancha">Y mucho <span class="dorado">más</span></h2>
+      <p class="sub" style="margin-bottom:30px">También incluido, sin pagar nada aparte.</p>
       <ul class="lista">
         <li><div class="check">✓</div><div><b>Cazatirones</b><span>Cuando el juego se atasca, te dice qué pasaba en tu PC en ese segundo y cómo evitarlo.</span></div></li>
         <li><div class="check">✓</div><div><b>Laboratorio</b><span>Quita y pone un ajuste mientras juegas y te dice si de verdad te da FPS.</span></div></li>
@@ -206,7 +203,7 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </ul>
     </div>
     <div>
-      <div class="captura"><img src="img/premium.webp" alt="Página de Brío Premium" width="960" height="700" loading="lazy"></div>
+      <div class="captura"><img src="img/automatico.webp" alt="Página Automático, con perfiles por juego" width="960" height="700" loading="lazy"></div>
       <div class="mini">
         <div class="captura"><img src="img/contador.webp" alt="Contador avanzado con gráfica de tirones" width="500" height="248" loading="lazy"></div>
         <div class="captura"><img src="img/cazatirones.webp" alt="Cazatirones con una partida de ejemplo" width="960" height="700" loading="lazy"></div>
@@ -221,57 +218,41 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="cont">
     <div style="text-align:center">
       <div class="raya" style="margin-inline:auto"></div>
-      <h2 class="titulo ancha">Elige tu <span class="verde">versión</span></h2>
-      <p class="sub" style="margin-inline:auto">Empieza gratis. Si te convence, Premium te desbloquea todo para siempre.</p>
+      <h2 class="titulo ancha">Un precio, <span class="verde">todo dentro</span></h2>
+      <p class="sub" style="margin-inline:auto">Una sola versión, completa. Pagas una vez y es tuya.</p>
     </div>
-    <div class="precios">
-      <div class="plan">
-        <h3 class="ancha">Gratis</h3>
-        <div class="precio">0 €</div>
-        <p class="desc">Para siempre. Sin anuncios.</p>
-        <ul>
-          <li>Modo juego con un clic</li>
-          <li>Revisión del PC con nota</li>
-          <li>FPS reales y tirones</li>
-          <li>Limpieza y análisis del disco</li>
-          <li>Windows ligero y reparación de Windows</li>
-          <li>Diagnóstico de conexión y DNS</li>
-          <li>Contador de FPS en pantalla</li>
-          <li>Todo se puede deshacer</li>
-        </ul>
-        <a class="boton borde" href="Brio.zip" download>Descargar gratis</a>
-      </div>
+    <div class="precios" style="grid-template-columns:minmax(0,520px);justify-content:center">
       <div class="plan top">
-        <h3 class="ancha dorado">Premium</h3>
+        <h3 class="ancha dorado">Brío</h3>
         <div class="precio dorado">3,95 €<small>pago único</small></div>
-        <p class="desc">Todo lo de la versión gratis, y además:</p>
+        <p class="desc">Con las actualizaciones incluidas.</p>
         <ul>
+          <li>Modo juego con un clic, o automático al abrir un juego</li>
+          <li>Más de 25 ajustes de rendimiento y conexión</li>
+          <li>FPS reales, contador en pantalla y resumen de cada partida</li>
           <li>Cazatirones y Laboratorio de ajustes</li>
           <li>Gráficos de Fortnite y Minecraft con un clic</li>
-          <li>Más de 15 mejoras extra de rendimiento y conexión</li>
-          <li>Contador avanzado con gráfica de tirones</li>
-          <li>Modo streamer para directos</li>
-          <li>Modo juego automático y perfiles por juego</li>
-          <li>Informe con y sin Brío</li>
-          <li>Limpieza de caché de shaders</li>
-          <li>Aspecto dorado</li>
+          <li>Revisión del PC, limpieza y Windows ligero</li>
+          <li>Diagnóstico de conexión y DNS</li>
+          <li>Modo streamer y perfiles por juego</li>
+          <li>Todo se puede deshacer</li>
         </ul>
-        <a class="boton oro" href="https://juanenri.itch.io/brio" target="_blank" rel="noopener">♛ Comprar Premium</a>
+        <a class="boton oro" href="https://juanenri.itch.io/brio" target="_blank" rel="noopener">Comprar por 3,95 €</a>
       </div>
     </div>
-    <p class="nota" style="text-align:center;margin-top:22px">El pago se hace en itch.io, una tienda segura para juegos y apps independientes. Recibes tu clave al momento.</p>
+    <p class="nota" style="text-align:center;margin-top:22px">El pago se hace en itch.io, una tienda para juegos y apps independientes. Allí recibes tu clave.</p>
   </div>
 </section>
 
 <section>
   <div class="cont">
     <div class="raya oro"></div>
-    <h2 class="titulo ancha">Activar Premium en <span class="dorado">1 minuto</span></h2>
-    <p class="sub">No hace falta descargar otra versión: la misma app se desbloquea con tu clave.</p>
+    <h2 class="titulo ancha">Empieza en <span class="dorado">1 minuto</span></h2>
+    <p class="sub">Sin crear cuentas en Brío: solo tu clave.</p>
     <div class="pasos">
-      <div class="paso"><h3>Compra en itch.io</h3><p>Pulsa «Comprar Premium» y paga en itch.io. En tu página de descarga verás tu clave.</p></div>
-      <div class="paso"><h3>Copia tu clave</h3><p>Tiene esta forma: <code>BRIO-XXXXX-XXXXX-XXXXX</code>.</p></div>
-      <div class="paso"><h3>Pégala en Brío</h3><p>Abre Brío → <b>Brío Premium</b> → pega la clave → <b>Activar</b>. Todo se vuelve dorado.</p></div>
+      <div class="paso"><h3>Compra en itch.io</h3><p>Pulsa «Comprar» y paga en itch.io. En tu página de descarga verás tu clave.</p></div>
+      <div class="paso"><h3>Descarga Brío</h3><p><a href="Brio.zip" download>Baja el .zip</a>, descomprímelo y abre <b>Brio.exe</b>.</p></div>
+      <div class="paso"><h3>Pega tu clave</h3><p>Tiene esta forma: <code>BRIO-XXXXX-XXXXX-XXXXX</code>. Pulsa <b>Activar</b> y listo: solo se pide una vez.</p></div>
     </div>
   </div>
 </section>
@@ -281,21 +262,24 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="raya"></div>
     <h2 class="titulo ancha">Preguntas</h2>
     <details><summary>¿Es seguro? ¿Puedo volver atrás?</summary><p>Sí. Brío guarda cómo estaba cada ajuste antes de cambiarlo y el botón «Deshacer todos los cambios» lo deja todo igual. Además, la primera vez pide a Windows un punto de restauración. No toca tus archivos ni tus partidas guardadas.</p></details>
-    <details><summary>¿Cuántos FPS voy a ganar?</summary><p>Depende de tu PC: en uno que ya está bien configurado, poco; en uno con el plan «Equilibrado», programas de fondo o la pantalla a 60 Hz, bastante más. Por eso Brío mide tus FPS de verdad, con y sin modo juego, en vez de prometerte un número.</p></details>
+    <details><summary>¿Cuántos FPS voy a ganar?</summary><p>Depende de tu PC: en uno potente o ya bien configurado puede que nada, y algún ajuste puede incluso restar; en uno con el plan «Equilibrado», programas de fondo o la pantalla a 60 Hz, bastante más. Por eso Brío mide tus FPS de verdad, con y sin modo juego, en vez de prometerte un número. Si un ajuste no te ayuda, lo apagas.</p></details>
     <details><summary>Windows dice «Windows protegió su PC». ¿Qué hago?</summary><p>Sale con apps nuevas que aún no tienen firma de pago. Pulsa «Más información» y luego «Ejecutar de todas formas». Brío pide permiso de administrador porque cambia ajustes de Windows.</p></details>
     <details><summary>¿Hay que instalar algo?</summary><p>No. Descomprime el .zip y abre Brío.exe. Necesita Windows 10 u 11 (ya trae todo lo que hace falta).</p></details>
     <details><summary>¿Brío envía mis datos a algún sitio?</summary><p>No. Todo lo que mide se queda en tu PC. Solo se conecta a internet para medir tu conexión (cuando tú lo pides o mientras juegas) y para mirar si hay una versión nueva, y eso lo puedes apagar.</p></details>
-    <details><summary>¿Premium es una suscripción?</summary><p>No: pagas una vez y es tuyo. Las mejoras que lleguen después también se desbloquean con la misma clave.</p></details>
+    <details><summary>¿Es una suscripción?</summary><p>No: pagas una vez y es tuyo. Las mejoras que lleguen después funcionan con la misma clave.</p></details>
+    <details><summary>¿Hay versión gratis o de prueba?</summary><p>No. Brío es de pago y viene completo. Sin una clave solo se abre la pantalla para activarlo.</p></details>
+    <details><summary>Usaba la versión gratis. ¿Qué pasa ahora?</summary><p>Al actualizarse te pedirá una clave. Si no quieres comprarla, en esa misma pantalla puedes dejar Windows como estaba antes de usar Brío.</p></details>
+    <details><summary>Compré Premium. ¿Tengo que pagar otra vez?</summary><p>No. Tu clave sigue valiendo y ya tienes Brío completo.</p></details>
   </div>
 </section>
 
 <section class="final">
   <div class="cont">
     <h2 class="titulo ancha">Tu PC, <span class="verde">a tope</span></h2>
-    <p class="sub" style="margin-inline:auto">Descárgalo gratis y pruébalo en tu próxima partida.</p>
+    <p class="sub" style="margin-inline:auto">Listo para tu próxima partida. Pago único de 3,95 €.</p>
     <div class="botones">
-      <a class="boton principal" href="Brio.zip" download>Descargar gratis</a>
-      <a class="boton oro" href="https://juanenri.itch.io/brio" target="_blank" rel="noopener">♛ Comprar Premium</a>
+      <a class="boton principal" href="https://juanenri.itch.io/brio" target="_blank" rel="noopener">Comprar por 3,95 €</a>
+      <a class="boton borde" href="Brio.zip" download>Ya tengo mi clave: descargar</a>
     </div>
   </div>
 </section>
