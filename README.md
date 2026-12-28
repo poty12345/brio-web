@@ -1,6 +1,6 @@
-# Brío · web
+# Nitrak · web
 
-Página de descarga de Brío, optimizador gaming para Windows 10 y 11.
+Página de descarga de Nitrak, optimizador gaming para Windows 10 y 11.
 
 - `index.html`: la web (sin librerías externas).
 - `Brio.zip`: la app. Pide una clave al abrirse.
