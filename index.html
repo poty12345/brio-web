@@ -4,10 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brío · Optimizador gaming para Windows</title>
-<meta name="description" content="Brío pone tu PC a punto para jugar con un clic: modo juego, revisión del PC, FPS reales, limpieza y conexión. Pago único de 3,95 €, sin suscripciones.">
+<meta name="description" content="Brío pone tu PC a punto para jugar con un clic: modo juego, FPS reales y un Afinador que apaga lo que te resta FPS. Pago único de 3,95 €, sin suscripciones.">
 <meta property="og:title" content="Brío · Optimizador gaming para Windows">
 <meta property="og:description" content="Un clic antes de jugar y Brío se encarga del resto. Para Windows 10 y 11.">
-<meta property="og:image" content="img/menu.webp">
+<meta property="og:image" content="https://poty12345.github.io/brio-web/img/compartir.jpg">
+<meta property="og:url" content="https://poty12345.github.io/brio-web/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d10">
 <link rel="icon" href="favicon.ico">
 <style>
 @font-face{font-family:"Archivo X";src:url(letra/archivo-ancha.woff2) format("woff2");font-weight:800 900;font-stretch:125%;font-display:swap}
@@ -43,20 +47,40 @@ nav a:hover{color:var(--texto)}
 .boton.pequeño{padding:10px 18px;font-size:14px;border-radius:12px}
 
 /* Portada */
-.portada{position:relative;overflow:hidden;padding:90px 0 70px;background:radial-gradient(60% 80% at 75% 20%,rgba(46,230,166,.16),transparent 70%),radial-gradient(40% 60% at 10% 80%,rgba(46,230,166,.07),transparent 70%)}
+.portada{position:relative;overflow:hidden;padding:84px 0 96px}
+.portada::before{content:"";position:absolute;inset:-20%;background:radial-gradient(38% 46% at 74% 34%,rgba(46,230,166,.24),transparent 70%),radial-gradient(30% 40% at 16% 78%,rgba(46,230,166,.12),transparent 70%),radial-gradient(22% 30% at 92% 84%,rgba(255,196,77,.1),transparent 70%);animation:aurora 16s ease-in-out infinite alternate}
+.portada::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(70% 80% at 60% 40%,#000,transparent);mask-image:radial-gradient(70% 80% at 60% 40%,#000,transparent)}
+@keyframes aurora{to{transform:translate3d(-3%,3%,0) scale(1.08)}}
 #puntos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.7}
-.portada .cont{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.portada .cont{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center}
 .etiqueta{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:99px;background:rgba(46,230,166,.1);border:1px solid rgba(46,230,166,.3);color:var(--verde);font-weight:700;font-size:13px;letter-spacing:.04em}
-h1{font-size:clamp(60px,9vw,108px);margin:22px 0 6px}
+h1{font-size:clamp(64px,9.4vw,120px);margin:20px 0 6px;background:linear-gradient(180deg,#fff 30%,#a9f5da);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 34px rgba(46,230,166,.28))}
 .frase{font-size:clamp(26px,3.6vw,42px);height:1.25em;white-space:nowrap;margin:0 0 22px}
-.frase .l{display:inline-block;transition:none}
-.portada p.intro{color:#c3cad6;font-size:19px;max-width:520px;margin:0 0 32px}
+.frase .l{display:inline-block;white-space:pre}
+.portada p.intro{color:#c3cad6;font-size:19px;max-width:500px;margin:0 0 32px}
 .botones{display:flex;gap:14px;flex-wrap:wrap}
 .nota{color:var(--gris);font-size:13.5px;margin-top:16px}
-.ventana{border-radius:18px;overflow:hidden;border:1px solid rgba(46,230,166,.25);box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 70px rgba(46,230,166,.15);background:#0f1115;transform:perspective(1400px) rotateY(-7deg) rotateX(2deg);transition:transform .5s}
-.ventana:hover{transform:none}
+.escena{position:relative;perspective:1400px}
+.ventana{border-radius:18px;overflow:hidden;border:1px solid rgba(46,230,166,.3);box-shadow:0 40px 110px rgba(0,0,0,.65),0 0 90px rgba(46,230,166,.18);background:#0f1115;transform:rotateY(var(--ry,-9deg)) rotateX(var(--rx,3deg));transition:transform .35s ease-out}
 .ventana .barra{height:30px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#0b0c0f;border-bottom:1px solid #1c1f26}
 .ventana .barra i{width:10px;height:10px;border-radius:50%;background:#2a2e37}
+.flota{position:absolute;left:-34px;bottom:-46px;width:262px;padding:14px 16px 12px;border-radius:16px;background:rgba(12,15,18,.88);backdrop-filter:blur(10px);border:1px solid rgba(46,230,166,.35);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.flota .n{font:900 34px/1 var(--ancha);font-stretch:125%;color:var(--verde);font-variant-numeric:tabular-nums}
+.flota .n small{font-size:14px;margin-left:6px}
+.flota p{margin:6px 0 8px;color:var(--gris);font-size:13px;display:flex;justify-content:space-between}
+.flota canvas{width:100%;height:44px;display:block}
+
+/* Cinta */
+.cinta{overflow:hidden;border-block:1px solid #1a1e25;background:#0d1013;padding:16px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.cinta div{display:flex;width:max-content;animation:cinta 38s linear infinite}
+.cinta:hover div{animation-play-state:paused}
+.cinta span{font-size:15px;color:#7f8898;padding-right:34px;white-space:nowrap}
+.cinta span::after{content:"⚡";margin-left:34px;color:var(--verde2);font-size:12px}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+/* Aparecer al bajar (solo si hay JavaScript) */
+.js .ver{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .ver.ya{opacity:1;transform:none}
 
 /* Secciones */
 section{padding:90px 0}
@@ -64,31 +88,72 @@ section{padding:90px 0}
 .sub{color:var(--gris);font-size:18px;max-width:640px;margin:0 0 46px}
 .raya{width:46px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--verde),#9dffe0);margin-bottom:18px}
 .raya.oro{background:linear-gradient(90deg,var(--oro-claro),var(--oro),var(--oro-osc))}
-.rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.tarjeta{background:linear-gradient(180deg,#171a20,#121519);border:1px solid var(--borde);border-radius:18px;padding:26px;transition:border-color .2s,transform .2s}
-.tarjeta:hover{border-color:rgba(46,230,166,.45);transform:translateY(-3px)}
+.mosaico{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.tarjeta{position:relative;grid-column:span 2;background:linear-gradient(180deg,#171a20,#121519);border:1px solid var(--borde);border-radius:20px;padding:26px;overflow:hidden}
+.tarjeta::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--x,50%) var(--y,-40%),rgba(46,230,166,.16),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.tarjeta:hover{border-color:rgba(46,230,166,.45)}
+.tarjeta:hover::before{opacity:1}
+.tarjeta>*{position:relative}
+.tarjeta.ancho{grid-column:span 3}
+.tarjeta svg.dibujo{display:block;width:100%;height:92px;margin-top:20px}
 .icono{width:46px;height:46px;border-radius:13px;background:#12463a;display:grid;place-items:center;margin-bottom:18px}
 .icono svg{width:22px;height:22px;stroke:var(--verde);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tarjeta h3{font-size:15px;margin:0 0 8px}
 .tarjeta p{color:var(--gris);margin:0;font-size:15px}
 
-/* Sección dorada */
-.premium{background:radial-gradient(50% 70% at 20% 30%,rgba(255,196,77,.1),transparent 70%),linear-gradient(180deg,#0b0d10,#0d0f0c 50%,#0b0d10)}
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.lista{list-style:none;padding:0;margin:0;display:grid;gap:14px}
-.lista li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
-.lista b{display:block}
-.lista span{color:var(--gris);font-size:15px}
-.check{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(255,196,77,.15);color:var(--oro);font-weight:900;font-size:13px;margin-top:2px}
-.captura{border-radius:16px;overflow:hidden;border:1px solid rgba(255,196,77,.35);box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 60px rgba(255,196,77,.12)}
-.mini{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
-.mini .captura{border-color:var(--borde)}
-.mini .captura:first-child{grid-column:1/-1}
+/* Afinador */
+.afinador{background:radial-gradient(46% 70% at 82% 40%,rgba(255,196,77,.1),transparent 70%),radial-gradient(40% 60% at 10% 60%,rgba(46,230,166,.08),transparent 70%)}
+.dos{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center}
+.fases{list-style:none;padding:0;margin:0;display:grid;gap:18px;counter-reset:f}
+.fases li{counter-increment:f;display:grid;grid-template-columns:38px 1fr;gap:14px}
+.fases li::before{content:counter(f);width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font:900 15px var(--ancha);font-stretch:125%;color:var(--oro);background:rgba(255,196,77,.12);border:1px solid rgba(255,196,77,.3)}
+.fases b{display:block}
+.fases span{color:var(--gris);font-size:15px}
+.demo{border-radius:22px;padding:26px;background:linear-gradient(180deg,#171a20,#111418);border:1px solid rgba(255,196,77,.32);box-shadow:0 30px 90px rgba(0,0,0,.5),0 0 70px rgba(255,196,77,.09)}
+.demo .cab{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--gris);font-size:13px;margin-bottom:14px}
+.demo .fps{display:flex;align-items:baseline;gap:10px;font:900 58px/1 var(--ancha);font-stretch:125%;font-variant-numeric:tabular-nums}
+.demo .fps small{font-size:18px;color:var(--gris)}
+.demo .estado{min-height:26px;margin:8px 0 18px;color:#c3cad6;font-size:15px}
+.prueba{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:13px 16px;border-radius:13px;border:1px solid var(--borde);background:#12151a;margin-top:10px;font-size:15px;font-weight:600;transition:border-color .3s,background .3s,opacity .3s}
+.prueba em{font-style:normal;font-size:13px;color:var(--gris);font-weight:700}
+.prueba i{grid-column:1/-1;height:4px;border-radius:3px;background:#232832;overflow:hidden}
+.prueba i::after{content:"";display:block;height:100%;width:100%;transform:scaleX(var(--p,0));transform-origin:left;background:linear-gradient(90deg,var(--verde2),var(--verde))}
+.prueba.va{border-color:rgba(46,230,166,.5);background:#121b19}
+.prueba.si em{color:var(--verde)}
+.prueba.no{border-color:rgba(255,196,77,.5)}
+.prueba.no em{color:var(--oro)}
+.prueba.no b{text-decoration:line-through;text-decoration-color:var(--oro);color:var(--gris)}
+.prueba.no i::after{background:var(--oro)}
+
+/* Recorrido */
+.pestañas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.pestañas button{font:700 15px "Segoe UI",system-ui,sans-serif;color:var(--gris);background:#12151a;border:1px solid var(--borde);border-radius:12px;padding:11px 18px;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.pestañas button:hover{color:var(--texto)}
+.pestañas button[aria-selected=true]{color:#05150f;background:linear-gradient(180deg,#5cf2bd,var(--verde2));border-color:transparent}
+.pestañas button:focus-visible,.boton:focus-visible,summary:focus-visible,nav a:focus-visible{outline:2px solid var(--verde);outline-offset:3px;border-radius:12px}
+.recorrido{display:grid;grid-template-columns:1.9fr 1fr;gap:40px;align-items:center}
+.recorrido .marco{border-radius:18px;overflow:hidden;border:1px solid rgba(46,230,166,.28);box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 70px rgba(46,230,166,.12)}
+.recorrido h3{font-size:23px;margin:0 0 12px}
+.recorrido p{color:#c3cad6;margin:0;font-size:16.5px}
+[role=tabpanel][hidden]{display:none}
+[role=tabpanel]{animation:entrar .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes entrar{from{opacity:0;transform:translateY(14px)}}
+
+/* Claro y sin trucos */
+.claro{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.claro div{border-radius:20px;padding:28px;background:#12151a;border:1px solid var(--borde)}
+.claro h3{margin:0 0 16px;font-size:16px}
+.claro ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.claro li{padding-left:30px;position:relative;color:#c3cad6}
+.claro li::before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:900}
+.claro .no li::before{content:"✕";color:#ff7b7b}
 
 /* Precios */
 .precios{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:920px;margin-inline:auto}
 .plan{border-radius:22px;padding:34px;background:#14171c;border:1px solid var(--borde);display:flex;flex-direction:column}
-.plan.top{position:relative;background:linear-gradient(180deg,#1f1a0e,#14140f 45%,#12161a);border:1px solid rgba(255,196,77,.5);box-shadow:0 0 60px rgba(255,196,77,.12)}
+@property --giro{syntax:"<angle>";inherits:false;initial-value:0deg}
+.plan.top{position:relative;border:1.5px solid transparent;background:linear-gradient(180deg,#1f1a0e,#14140f 45%,#12161a) padding-box,conic-gradient(from var(--giro),rgba(255,196,77,.35),#ffe696,rgba(255,196,77,.35) 25%,rgba(46,230,166,.8) 50%,rgba(255,196,77,.35) 75%) border-box;box-shadow:0 0 80px rgba(255,196,77,.14);animation:giro 7s linear infinite}
+@keyframes giro{to{--giro:360deg}}
 .plan.top::before{content:"TODO INCLUIDO";position:absolute;top:-13px;left:34px;padding:4px 12px;border-radius:99px;font:900 11px/1.6 var(--ancha);font-stretch:125%;letter-spacing:.05em;background:linear-gradient(180deg,var(--oro-claro),var(--oro));color:#281a04}
 .plan h3{font-size:22px;margin:0 0 6px}
 .precio{font:900 52px/1 var(--ancha);font-stretch:125%;margin:18px 0 4px}
@@ -124,18 +189,31 @@ details p{color:#c3cad6;margin:0 0 20px}
 footer{border-top:1px solid #1a1d23;padding:34px 0;color:#6b7383;font-size:14px}
 footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
+.fija{display:none}
 @media (max-width:900px){
   nav{display:none}
-  .portada .cont,.dos,.precios{grid-template-columns:1fr}
-  .rejilla,.pasos{grid-template-columns:1fr}
+  .portada .cont,.dos,.precios,.recorrido,.claro,.pasos,.mosaico{grid-template-columns:minmax(0,1fr)}
+  .tarjeta,.tarjeta.ancho{grid-column:auto}
+  .dos,.recorrido{gap:34px}
   .ventana{transform:none}
-  .portada{padding-top:50px}
+  .flota{left:12px;bottom:-60px;width:220px}
+  .portada{padding:44px 0 100px}
+  header .boton{margin-left:auto}
+  .pestañas{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:4px 20px 8px;scrollbar-width:none}
+  .pestañas button{flex:none}
+  .demo{padding:20px}
+  .demo .fps{font-size:46px}
+  footer{padding-bottom:104px}
+  .fija{position:fixed;z-index:9;inset:auto 0 0;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:rgba(11,13,16,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(255,196,77,.3);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+  .fija.ya{transform:none;visibility:visible}
+  .fija b{font:900 20px var(--ancha);font-stretch:125%}
   section{padding:64px 0}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .ver{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
 
 <header>
   <div class="cont">
@@ -143,73 +221,117 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="logo"><svg viewBox="0 0 20 24"><path d="M12 0 2 14h7l-2 10 11-15h-7z" fill="#05150f"/></svg></div>
       <span class="ancha">Brío</span>
     </a>
-    <nav><a href="#funciones">Funciones</a><a href="#mas">Y más</a><a href="#precios">Precio</a><a href="#preguntas">Preguntas</a></nav>
+    <nav><a href="#funciones">Funciones</a><a href="#afinador">Afinador</a><a href="#recorrido">La app</a><a href="#precios">Precio</a><a href="#preguntas">Preguntas</a></nav>
     <a class="boton principal pequeño" href="https://juanenri.itch.io/brio" target="_blank" rel="noopener">Comprar</a>
   </div>
 </header>
 
+<main>
 <div class="portada">
   <canvas id="puntos" aria-hidden="true"></canvas>
   <div class="cont">
     <div>
       <span class="etiqueta">⚡ PAGO ÚNICO · WINDOWS 10 Y 11</span>
       <h1 class="ancha">Brío</h1>
-      <div class="frase ancha" id="frase" aria-live="off"><span>Más</span> <span class="verde">FPS</span></div>
-      <p class="intro">Un clic antes de jugar y Brío pone Windows a punto: cierra lo que sobra, mide tus FPS reales y te dice qué te frena. Todo se puede deshacer.</p>
+      <div class="frase ancha" id="frase" aria-hidden="true"><span>Más</span> <span class="verde">FPS</span></div>
+      <p class="intro">Pone Windows a punto para jugar, mide tus FPS reales y apaga lo que en tu PC no ayuda. Todo se puede deshacer.</p>
       <div class="botones">
         <a class="boton principal" href="https://juanenri.itch.io/brio" target="_blank" rel="noopener">Comprar por 3,95 €</a>
         <a class="boton borde" href="Brio.zip" download>Ya tengo mi clave: descargar</a>
       </div>
-      <p class="nota">Versión 4.0 · ocupa 1 MB · se actualiza sola · sin instalación · gasta menos de 1 % de CPU</p>
+      <p class="nota">Versión 4.1 · ocupa 1 MB · sin instalación · se actualiza sola</p>
     </div>
-    <div class="ventana">
-      <div class="barra"><i></i><i></i><i></i></div>
-      <img src="img/menu.webp" alt="Menú principal de Brío" width="960" height="700">
+    <div class="escena" id="escena">
+      <div class="ventana">
+        <div class="barra"><i></i><i></i><i></i></div>
+        <img src="img/menu.webp" alt="Menú principal de Brío" width="960" height="700">
+      </div>
+      <div class="flota" aria-hidden="true">
+        <div class="n"><span id="vivo">144</span><small>FPS</small></div>
+        <p><span>Contador en pantalla</span><span>ejemplo</span></p>
+        <canvas id="grafica"></canvas>
+      </div>
     </div>
   </div>
 </div>
+
+<div class="cinta" aria-label="Algunos juegos que Brío reconoce"><div><span>Fortnite</span><span>Counter-Strike 2</span><span>Minecraft</span><span>Valorant</span><span>Roblox</span><span>Apex Legends</span><span>League of Legends</span><span>Rocket League</span><span>GTA V</span><span>Call of Duty</span><span>Dota 2</span><span>EA FC</span><span>Overwatch 2</span><span aria-hidden="true">Fortnite</span><span aria-hidden="true">Counter-Strike 2</span><span aria-hidden="true">Minecraft</span><span aria-hidden="true">Valorant</span><span aria-hidden="true">Roblox</span><span aria-hidden="true">Apex Legends</span><span aria-hidden="true">League of Legends</span><span aria-hidden="true">Rocket League</span><span aria-hidden="true">GTA V</span><span aria-hidden="true">Call of Duty</span><span aria-hidden="true">Dota 2</span><span aria-hidden="true">EA FC</span><span aria-hidden="true">Overwatch 2</span></div></div>
+
+<section id="afinador" class="afinador">
+  <div class="cont dos">
+    <div class="ver">
+      <div class="raya oro"></div>
+      <h2 class="titulo ancha">Afinado para <span class="dorado">tu PC</span></h2>
+      <p class="sub" style="margin-bottom:30px">El mismo ajuste puede dar FPS en un PC y quitarlos en otro. Brío no lo supone: lo prueba mientras juegas.</p>
+      <ol class="fases">
+        <li><div><b>Pulsa «Afinar» en plena partida</b><span>Quita y pone el modo juego varias veces y compara tus FPS.</span></div></li>
+        <li><div><b>Si algo resta, busca el culpable</b><span>Prueba los ajustes de uno en uno y descarta lo que solo es casualidad.</span></div></li>
+        <li><div><b>Apaga solo lo que sobra</b><span>Se queda lo que te sirve. Y si no notas diferencia, te lo dice.</span></div></li>
+      </ol>
+    </div>
+    <div class="demo ver" style="--d:.12s" id="demo" aria-label="Demostración animada con datos de ejemplo" role="img">
+      <div class="cab"><span>Afinar mi juego</span><span>Demostración, datos de ejemplo</span></div>
+      <div class="fps"><span id="dfps">193</span><small>FPS</small></div>
+      <div class="estado" id="destado">Con todos los ajustes puestos</div>
+      <div class="prueba"><b>Plan de alto rendimiento</b><em></em><i></i></div>
+      <div class="prueba"><b>Prioridad alta para el juego</b><em></em><i></i></div>
+      <div class="prueba"><b>Programas de fondo en eficiencia</b><em></em><i></i></div>
+      <div class="prueba"><b>Todos los núcleos despiertos</b><em></em><i></i></div>
+    </div>
+  </div>
+</section>
 
 <section id="funciones">
   <div class="cont">
     <div class="raya"></div>
     <h2 class="titulo ancha">Todo lo que <span class="verde">necesitas</span></h2>
-    <p class="sub">Todo viene en la misma app. Sin anuncios, sin cuentas y sin promesas raras.</p>
-    <div class="rejilla">
-      <div class="tarjeta"><div class="icono"><svg viewBox="0 0 20 20"><path d="M11.5 2 4.5 11.5h5L8.5 18l7-9.5h-5z"/></svg></div><h3 class="ancha">Modo juego</h3><p>Plan de energía a tope, sin grabación de fondo de Xbox, prioridad alta para tu juego y la pantalla a sus Hz máximos.</p></div>
-      <div class="tarjeta"><div class="icono"><svg viewBox="0 0 20 20"><path d="M10 2l6.5 2.5v5c0 4.5-3.5 7-6.5 8.5-3-1.5-6.5-4-6.5-8.5v-5z"/><path d="M7 10l2 2 4-4"/></svg></div><h3 class="ancha">Revisión del PC</h3><p>Busca lo que te quita FPS (RAM lenta, monitor mal enchufado, drivers viejos…) y te dice cómo arreglarlo.</p></div>
-      <div class="tarjeta"><div class="icono"><svg viewBox="0 0 20 20"><path d="M3 15a7 7 0 1 1 14 0"/><path d="M10 15l3.5-4.5"/></svg></div><h3 class="ancha">FPS reales</h3><p>Mide tus FPS y tirones de verdad en cualquier juego, con y sin modo juego, y te dice si te limita la gráfica o el procesador.</p></div>
-      <div class="tarjeta"><div class="icono"><svg viewBox="0 0 20 20"><path d="M12 3l-6 9M4 17h9l3-5-6-1z"/></svg></div><h3 class="ancha">Limpieza</h3><p>Archivos temporales, restos de Windows Update y caché de navegadores. Nunca toca tus documentos ni partidas.</p></div>
-      <div class="tarjeta"><div class="icono"><svg viewBox="0 0 20 20"><path d="M2.5 8a11 11 0 0 1 15 0M5.5 11a6.5 6.5 0 0 1 9 0"/><circle cx="10" cy="15" r="1.2"/></svg></div><h3 class="ancha">Mi conexión</h3><p>Descubre si el lag es de tu wifi o de internet, qué servidor te va mejor y qué DNS es más rápido.</p></div>
-      <div class="tarjeta"><div class="icono"><svg viewBox="0 0 20 20"><path d="M3 10h3l2-5 4 10 2-5h3"/></svg></div><h3 class="ancha">Windows ligero</h3><p>Fuera anuncios, widgets y lo que no usas, y botones para reparar Windows. Y Brío no te come el PC: menos de 1 % de CPU.</p></div>
+    <p class="sub">Una sola app. Sin anuncios y sin cuentas.</p>
+    <div class="mosaico">
+      <div class="tarjeta ancho ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15a7 7 0 1 1 14 0"/><path d="M10 15l3.5-4.5"/></svg></div><h3 class="ancha">FPS reales</h3><p>Mide tu juego con y sin modo juego y te dice cuánto cambia y qué te frena. También lleva un contador en pantalla.</p><svg class="dibujo" viewBox="0 0 600 92" aria-hidden="true" font-family="Segoe UI,system-ui,sans-serif" font-size="15"><rect x="110" y="12" width="400" height="16" rx="8" fill="#3a404d"/><rect x="110" y="52" width="460" height="16" rx="8" fill="#2ee6a6"/><text x="0" y="26" fill="#8a92a3">Sin modo</text><text x="0" y="66" fill="#2ee6a6">Con modo</text></svg></div>
+      <div class="tarjeta ancho ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 11h4l2-7 4 13 2-6h4"/></svg></div><h3 class="ancha">Cazatirones</h3><p>Cuando el juego se atasca, mira qué pasaba en tu PC en ese segundo: un programa, la memoria, el calor o un controlador.</p><svg class="dibujo" viewBox="0 0 600 92" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,70 10,73 20,68 30,68 40,73 50,70 60,67 70,72 80,71 90,67 100,70 110,73 120,68 130,69 140,73 150,69 160,67 170,72 180,50 190,14 200,50 210,72 220,68 230,69 240,73 250,69 260,68 270,73 280,71 290,67 300,71 310,72 320,67 330,70 340,73 350,68 360,68 370,73 380,70 390,67 400,72 410,72 420,67 430,50 440,14 450,50 460,68 470,73 480,70 490,67 500,72 510,71 520,67 530,71 540,73 550,68 560,69 570,73 580,69 590,67 600,72" fill="none" stroke="#2ee6a6" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="190" cy="14" r="5" fill="#ffc44d"/><circle cx="440" cy="14" r="5" fill="#ffc44d"/></svg></div>
+      <div class="tarjeta ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 2 4.5 11.5h5L8.5 18l7-9.5h-5z"/></svg></div><h3 class="ancha">Modo juego</h3><p>Energía a tope, sin grabación de fondo y la pantalla a sus Hz máximos. Con un clic o solo al abrir un juego.</p></div>
+      <div class="tarjeta ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l6.5 2.5v5c0 4.5-3.5 7-6.5 8.5-3-1.5-6.5-4-6.5-8.5v-5z"/><path d="M7 10l2 2 4-4"/></svg></div><h3 class="ancha">Revisión del PC</h3><p>Encuentra RAM lenta, un monitor mal enchufado o drivers viejos, y te explica cómo arreglarlo.</p></div>
+      <div class="tarjeta ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="2"/><path d="M7 17h6M10 13.5V17"/></svg></div><h3 class="ancha">Gráficos con un clic</h3><p>Fortnite, Counter-Strike 2 y Minecraft Java listos para ir fluidos. Guarda los tuyos para volver.</p></div>
+      <div class="tarjeta ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 8a11 11 0 0 1 15 0M5.5 11a6.5 6.5 0 0 1 9 0"/><circle cx="10" cy="15" r="1.2"/></svg></div><h3 class="ancha">Mi conexión</h3><p>Descubre si el lag es de tu wifi o de internet, y qué DNS te va más rápido.</p></div>
+      <div class="tarjeta ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16C3 8 8 3 17 3c0 9-5 14-13 13zM4 16l7-7"/></svg></div><h3 class="ancha">Windows ligero</h3><p>Fuera anuncios, widgets y lo que no usas. Limpia archivos basura sin tocar tus documentos.</p></div>
+      <div class="tarjeta ver"><div class="icono"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/></svg></div><h3 class="ancha">Perfiles y directo</h3><p>Cada juego con lo suyo, y prioridad para OBS y TikTok LIVE Studio cuando haces directo.</p></div>
     </div>
   </div>
 </section>
 
-<section id="mas" class="premium">
-  <div class="cont dos">
-    <div>
-      <div class="raya oro"></div>
-      <h2 class="titulo ancha">Y mucho <span class="dorado">más</span></h2>
-      <p class="sub" style="margin-bottom:30px">También incluido, sin pagar nada aparte.</p>
-      <ul class="lista">
-        <li><div class="check">✓</div><div><b>Cazatirones</b><span>Cuando el juego se atasca, te dice qué pasaba en tu PC en ese segundo y cómo evitarlo.</span></div></li>
-        <li><div class="check">✓</div><div><b>Laboratorio</b><span>Quita y pone un ajuste mientras juegas y te dice si de verdad te da FPS.</span></div></li>
-        <li><div class="check">✓</div><div><b>Gráficos con un clic</b><span>Fortnite y Minecraft Java listos para ir fluidos, y NVIDIA a máximo rendimiento en tus juegos.</span></div></li>
-        <li><div class="check">✓</div><div><b>RAM inteligente y temporizador a 0,5 ms</b><span>Menos tirones cuando la RAM se agota y fotogramas más regulares.</span></div></li>
-        <li><div class="check">✓</div><div><b>Conexión sin frenos</b><span>Wifi y tarjeta de red sin ahorro de energía, red sin límites para juegos y descargas de Windows en pausa mientras juegas.</span></div></li>
-        <li><div class="check">✓</div><div><b>Contador avanzado</b><span>1 % bajo, ping en directo y gráfica de tirones encima del juego.</span></div></li>
-        <li><div class="check">✓</div><div><b>Modo streamer</b><span>OBS y TikTok LIVE Studio con prioridad: el directo no se corta.</span></div></li>
-        <li><div class="check">✓</div><div><b>Todo automático</b><span>Se activa al abrir un juego, perfiles por juego, freno a programas que molestan y limpieza semanal.</span></div></li>
-      </ul>
+<section id="recorrido" style="padding-top:30px">
+  <div class="cont">
+    <div class="raya"></div>
+    <h2 class="titulo ancha">Míralo <span class="verde">por dentro</span></h2>
+    <p class="sub" style="margin-bottom:28px">Capturas de la app con datos de ejemplo.</p>
+    <div class="pestañas" role="tablist" aria-label="Páginas de Brío">
+      <button role="tab" id="t-afinar" aria-controls="p-afinar" aria-selected="true">Afinar mi juego</button>
+      <button role="tab" id="t-fps" aria-controls="p-fps" aria-selected="false" tabindex="-1">Medir FPS</button>
+      <button role="tab" id="t-tirones" aria-controls="p-tirones" aria-selected="false" tabindex="-1">Cazatirones</button>
     </div>
-    <div>
-      <div class="captura"><img src="img/automatico.webp" alt="Página Automático, con perfiles por juego" width="960" height="700" loading="lazy"></div>
-      <div class="mini">
-        <div class="captura"><img src="img/contador.webp" alt="Contador avanzado con gráfica de tirones" width="500" height="248" loading="lazy"></div>
-        <div class="captura"><img src="img/cazatirones.webp" alt="Cazatirones con una partida de ejemplo" width="960" height="700" loading="lazy"></div>
-        <div class="captura"><img src="img/fps.webp" alt="Medir FPS: sin y con modo juego, en grande" width="960" height="700" loading="lazy"></div>
-      </div>
-      <p class="nota" style="margin-top:12px">Imágenes con datos de ejemplo.</p>
+    <div class="recorrido" role="tabpanel" id="p-afinar" aria-labelledby="t-afinar">
+      <div class="marco"><img src="img/afinar.webp" alt="Página Afinar mi juego con un ajuste apagado" width="960" height="700" loading="lazy"></div>
+      <div><h3 class="ancha">Qué te sirve y qué no</h3><p>Cada ajuste con sus FPS sin él y con él. Lo que resta queda apagado y lo puedes volver a encender cuando quieras.</p></div>
+    </div>
+    <div class="recorrido" role="tabpanel" id="p-fps" aria-labelledby="t-fps" hidden>
+      <div class="marco"><img src="img/fps.webp" alt="Página Medir FPS con la comparación sin y con modo juego" width="960" height="700" loading="lazy"></div>
+      <div><h3 class="ancha">Números que se entienden</h3><p>FPS de media y en los peores momentos, y tres respuestas claras: si aprovechas tu pantalla, si hay tirones y qué te frena.</p></div>
+    </div>
+    <div class="recorrido" role="tabpanel" id="p-tirones" aria-labelledby="t-tirones" hidden>
+      <div class="marco"><img src="img/cazatirones.webp" alt="Página Cazatirones con una partida de ejemplo" width="960" height="700" loading="lazy"></div>
+      <div><h3 class="ancha">El culpable, con nombre</h3><p>Tras cada partida ves qué coincidió con los tirones, cuántas veces y qué puedes hacer para evitarlo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="cont">
+    <div class="raya"></div>
+    <h2 class="titulo ancha">Claro y <span class="verde">sin trucos</span></h2>
+    <p class="sub" style="margin-bottom:30px">Para que sepas lo que compras.</p>
+    <div class="claro ver">
+      <div><h3 class="ancha verde">Lo que hace</h3><ul><li>Mide antes y después, en tu juego</li><li>Guarda cómo estaba todo y lo deshace</li><li>Gasta menos de un 1 % de procesador</li><li>Tus mediciones se quedan en tu PC</li></ul></div>
+      <div class="no"><h3 class="ancha">Lo que no hace</h3><ul><li>Prometerte un número de FPS</li><li>Convertir un PC justo en uno potente</li><li>Tocar los archivos de tus partidas</li><li>Cobrarte cada mes</li></ul></div>
     </div>
   </div>
 </section>
@@ -222,7 +344,7 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p class="sub" style="margin-inline:auto">Una sola versión, completa. Pagas una vez y es tuya.</p>
     </div>
     <div class="precios" style="grid-template-columns:minmax(0,520px);justify-content:center">
-      <div class="plan top">
+      <div class="plan top ver">
         <h3 class="ancha dorado">Brío</h3>
         <div class="precio dorado">3,95 €<small>pago único</small></div>
         <p class="desc">Con las actualizaciones incluidas.</p>
@@ -230,8 +352,9 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li>Modo juego con un clic, o automático al abrir un juego</li>
           <li>Más de 25 ajustes de rendimiento y conexión</li>
           <li>FPS reales, contador en pantalla y resumen de cada partida</li>
-          <li>Cazatirones y Laboratorio de ajustes</li>
-          <li>Gráficos de Fortnite y Minecraft con un clic</li>
+          <li>Afinador: apaga lo que en tu PC resta FPS</li>
+          <li>Cazatirones con causas y consejos</li>
+          <li>Gráficos de Fortnite, CS2 y Minecraft con un clic</li>
           <li>Revisión del PC, limpieza y Windows ligero</li>
           <li>Diagnóstico de conexión y DNS</li>
           <li>Modo streamer y perfiles por juego</li>
@@ -262,7 +385,7 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="raya"></div>
     <h2 class="titulo ancha">Preguntas</h2>
     <details><summary>¿Es seguro? ¿Puedo volver atrás?</summary><p>Sí. Brío guarda cómo estaba cada ajuste antes de cambiarlo y el botón «Deshacer todos los cambios» lo deja todo igual. Además, la primera vez pide a Windows un punto de restauración. No toca tus archivos ni tus partidas guardadas.</p></details>
-    <details><summary>¿Cuántos FPS voy a ganar?</summary><p>Depende de tu PC: en uno potente o ya bien configurado puede que nada, y algún ajuste puede incluso restar; en uno con el plan «Equilibrado», programas de fondo o la pantalla a 60 Hz, bastante más. Por eso Brío mide tus FPS de verdad, con y sin modo juego, en vez de prometerte un número. Si un ajuste no te ayuda, lo apagas.</p></details>
+    <details><summary>¿Cuántos FPS voy a ganar?</summary><p>Depende de tu PC: en uno potente o ya bien configurado puede que nada, y algún ajuste puede incluso restar; en uno con el plan «Equilibrado», programas de fondo o la pantalla a 60 Hz, bastante más. Por eso Brío mide tus FPS de verdad, con y sin modo juego, en vez de prometerte un número. Y con «Afinar mi juego» encuentra qué ajuste no te ayuda y lo apaga.</p></details>
     <details><summary>Windows dice «Windows protegió su PC». ¿Qué hago?</summary><p>Sale con apps nuevas que aún no tienen firma de pago. Pulsa «Más información» y luego «Ejecutar de todas formas». Brío pide permiso de administrador porque cambia ajustes de Windows.</p></details>
     <details><summary>¿Hay que instalar algo?</summary><p>No. Descomprime el .zip y abre Brío.exe. Necesita Windows 10 u 11 (ya trae todo lo que hace falta).</p></details>
     <details><summary>¿Brío envía mis datos a algún sitio?</summary><p>No. Todo lo que mide se queda en tu PC. Solo se conecta a internet para medir tu conexión (cuando tú lo pides o mientras juegas) y para mirar si hay una versión nueva, y eso lo puedes apagar.</p></details>
@@ -284,6 +407,8 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="cont">
     <span>© 2026 Brío · Optimizador gaming para Windows</span>
@@ -291,10 +416,12 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </footer>
 
+<div class="fija" id="fija"><b class="dorado">3,95 €</b><a class="boton oro pequeño" href="https://juanenri.itch.io/brio" target="_blank" rel="noopener">Comprar Brío</a></div>
+
 <script>
 // Frases con efecto glitch: cada letra se arma con caracteres al azar
 (function(){
-  const frases=[["Más","FPS"],["Menos","tirones"],["Menos","input lag"],["Tu PC","a tope"],["Cero","basura"]];
+  const frases=[["Más","FPS"],["Menos","tirones"],["Menos","input lag"],["Tu PC","a tope"],["Cero","trucos"]];
   const raros="ABCDEFGHJKLMNPRSTUVXYZ0123456789#%&@$";
   const el=document.getElementById("frase");
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -332,6 +459,66 @@ footer .cont{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     for(let i=0;i<90;i++){g.fillStyle=`rgba(125,255,208,${.15+rnd()*.5})`;g.beginPath();g.arc(rnd()*c.offsetWidth,rnd()*c.offsetHeight,.5+rnd()*1.3,0,7);g.fill()}
   }
   dibujar();addEventListener("resize",()=>{g.setTransform(1,0,0,1,0,0);dibujar()});
+})();
+
+const quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Aparecer al bajar, y barra de compra fija en el móvil cuando la portada ya no se ve
+(function(){
+  const v=document.querySelectorAll(".ver");
+  if(!("IntersectionObserver" in window)){v.forEach(e=>e.classList.add("ya"));return}
+  const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ya");o.unobserve(e.target)}}),{threshold:.12});
+  v.forEach(e=>o.observe(e));
+  const fija=document.getElementById("fija"),fuera={};
+  const f=new IntersectionObserver(l=>{l.forEach(e=>fuera[e.target.className]=!e.isIntersecting);fija.classList.toggle("ya",Object.values(fuera).every(Boolean))});
+  document.querySelectorAll(".portada,#precios .plan,.final").forEach(e=>f.observe(e));
+})();
+// La ventana sigue al ratón y las tarjetas se iluminan donde lo tienes
+if(!quieto&&matchMedia("(hover:hover)").matches){
+  const e=document.getElementById("escena"),v=e.querySelector(".ventana");
+  e.addEventListener("pointermove",m=>{const r=e.getBoundingClientRect();v.style.setProperty("--ry",((m.clientX-r.left)/r.width-.5)*12+"deg");v.style.setProperty("--rx",(.5-(m.clientY-r.top)/r.height)*8+"deg")});
+  e.addEventListener("pointerleave",()=>{v.style.removeProperty("--ry");v.style.removeProperty("--rx")});
+  document.querySelectorAll(".tarjeta").forEach(t=>t.addEventListener("pointermove",m=>{const r=t.getBoundingClientRect();t.style.setProperty("--x",m.clientX-r.left+"px");t.style.setProperty("--y",m.clientY-r.top+"px")}));
+}
+// Solo se mueve lo que se está viendo: así la web tampoco gasta de más
+function mientrasSeVe(el,f){let id=0;const o=new IntersectionObserver(l=>{const s=l[0].isIntersecting;if(s&&!id)id=setInterval(()=>{if(!document.hidden)f()},100);else if(!s){clearInterval(id);id=0}});o.observe(el)}
+// Contador de ejemplo de la portada
+(function(){
+  const c=document.getElementById("grafica"),g=c.getContext("2d"),n=document.getElementById("vivo"),d=Array.from({length:60},(_,i)=>144+Math.sin(i*.9)*5);
+  let k=0;
+  function pintar(){
+    const r=Math.min(2,devicePixelRatio||1),w=c.offsetWidth,h=c.offsetHeight;if(c.width!==w*r){c.width=w*r;c.height=h*r}
+    g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);g.beginPath();
+    d.forEach((v,i)=>{const x=i/(d.length-1)*w,y=h-4-(v-90)/75*(h-8);i?g.lineTo(x,y):g.moveTo(x,y)});
+    g.strokeStyle="#2ee6a6";g.lineWidth=2;g.lineJoin="round";g.stroke();
+    g.lineTo(w,h);g.lineTo(0,h);const f=g.createLinearGradient(0,0,0,h);f.addColorStop(0,"rgba(46,230,166,.28)");f.addColorStop(1,"rgba(46,230,166,0)");g.fillStyle=f;g.fill();
+  }
+  pintar();
+  if(quieto)return;
+  mientrasSeVe(c,()=>{k++;d.shift();d.push(k%67===0?104:144+Math.sin(k*.35)*4+Math.random()*6-3);if(k%4===0)n.textContent=Math.round(d[59]);pintar()});
+})();
+// Demostración del Afinador
+(function(){
+  const demo=document.getElementById("demo"),filas=[...demo.querySelectorAll(".prueba")],fps=document.getElementById("dfps"),est=document.getElementById("destado");
+  const plan=[["si","Te sirve"],["no","Apagado"],["","No se nota"],["si","Te sirve"]];
+  function fin(i){filas[i].classList.remove("va");if(plan[i][0])filas[i].classList.add(plan[i][0]);filas[i].querySelector("em").textContent=plan[i][1];filas[i].style.setProperty("--p",1)}
+  function final(){est.textContent="Listo: 1 ajuste te restaba y ya está apagado";fps.textContent=212;fps.className="verde"}
+  if(quieto){plan.forEach((_,i)=>fin(i));final();return}
+  let t=0;const PASO=22,ANTES=12,ESPERA=55;
+  mientrasSeVe(demo,()=>{
+    if(t===0){filas.forEach(f=>{f.className="prueba";f.style.setProperty("--p",0);f.querySelector("em").textContent=""});est.textContent="Con todos los ajustes puestos";fps.className=""}
+    const q=t-ANTES,i=Math.floor(q/PASO);
+    if(q<0)fps.textContent=193+(t%3);
+    else if(i<4){const p=(q%PASO+1)/PASO;filas[i].classList.add("va");filas[i].style.setProperty("--p",p);
+      filas[i].querySelector("em").textContent="Probando…";est.textContent=`Probando el ajuste ${i+1} de 4: lo quita y lo pone`;fps.textContent=(p*4%2<1?205:i===1?191:i===2?205:209)+(t%3);if(p>=1)fin(i)}
+    else final();
+    t=(t+1)%(ANTES+PASO*4+ESPERA);
+  });
+})();
+// Pestañas del recorrido (también con las flechas del teclado)
+(function(){
+  const b=[...document.querySelectorAll('[role=tab]')];
+  function ir(x,foco){b.forEach(o=>{const s=o===x;o.setAttribute("aria-selected",s);o.tabIndex=s?0:-1;document.getElementById(o.getAttribute("aria-controls")).hidden=!s});if(foco)x.focus()}
+  b.forEach((x,i)=>{x.addEventListener("click",()=>ir(x));x.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){e.preventDefault();ir(b[(i+d+b.length)%b.length],true)}})});
 })();
 </script>
 </body>
