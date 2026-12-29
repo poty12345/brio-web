@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nitrak · Optimizador gaming para Windows</title>
-<meta name="description" content="Nitrak pone tu PC a punto para jugar con un clic: modo juego, FPS reales y un Afinador que apaga lo que te resta FPS. Pago único de 3,95 €, sin suscripciones.">
+<meta name="description" content="Nitrak pone tu PC a punto para jugar con un clic: ajustes para subir los FPS y bajar el ping, y te dice qué frena tu PC. Pago único de 3,95 €, sin suscripciones.">
 <meta property="og:title" content="Nitrak · Optimizador gaming para Windows">
 <meta property="og:description" content="Un clic antes de jugar y Nitrak se encarga del resto. Para Windows 10 y 11.">
 <meta property="og:image" content="https://poty12345.github.io/brio-web/img/compartir.jpg">
@@ -141,7 +141,6 @@ p{text-wrap:pretty}
 .prueba i::after{content:"";display:block;height:100%;transform:scaleX(var(--p,0));transform-origin:left;background:var(--ama)}
 .prueba.si em{color:var(--bien)}
 .prueba.no em{color:#ff8a3a}
-.prueba.no b{text-decoration:line-through;color:var(--gris)}
 .prueba.no i::after{background:#ff8020}
 .verde{color:var(--bien)}
 
@@ -279,7 +278,7 @@ footer .fin{font-size:37vw;line-height:.72;text-align:center;color:var(--ama);ma
 <header>
   <div class="cont">
     <a class="marca dorsal" href="#"><svg viewBox="0 0 86 84" aria-hidden="true"><path fill="#fd0" d="M19.2 10L45.2 10L56.0 38L59.6 24L85.8 0L66.6 74L42.6 74L30.4 44L26.2 60L0.0 84z"/></svg>Nitrak</a>
-    <nav><a href="#funciones">Funciones</a><a href="#afinador">Afinador</a><a href="#recorrido">La app</a><a href="#precios">Precio</a><a href="#preguntas">Preguntas</a></nav>
+    <nav><a href="#funciones">Funciones</a><a href="#frena">Qué te frena</a><a href="#recorrido">La app</a><a href="#precios">Precio</a><a href="#preguntas">Preguntas</a></nav>
     <a class="boton peque" href="https://juanenri.itch.io/brio" target="_blank" rel="noopener">Comprar</a>
   </div>
 </header>
@@ -290,12 +289,12 @@ footer .fin{font-size:37vw;line-height:.72;text-align:center;color:var(--ama);ma
   <div class="cont">
     <div>
       <h1 class="dorsal"><span>Más FPS.</span> <span>Menos ping.</span></h1>
-      <p>Nitrak pone Windows a punto para jugar, mide tus FPS reales y apaga lo que en tu PC no ayuda.</p>
+      <p>Nitrak pone Windows a punto para jugar y te dice qué está frenando tu PC.</p>
       <div class="botones">
         <a class="boton" href="https://juanenri.itch.io/brio" target="_blank" rel="noopener">Comprar por 3,95 €</a>
         <a class="boton linea" href="Nitrak.zip" download>Ya tengo clave</a>
       </div>
-      <p class="letra">Windows 10 y 11. Pago único. Ocupa 1 MB y no se instala. Versión 4.4.1.</p>
+      <p class="letra">Windows 10 y 11. Pago único. Ocupa 1 MB y no se instala. Versión 5.0.0.</p>
     </div>
     <button class="motor" id="motor" type="button" aria-pressed="false" aria-label="Arrancar la demostración del modo juego"><svg viewBox="0 0 400 400" aria-hidden="true"><line x1="93.9" y1="312.1" x2="62.8" y2="343.2"/><line x1="83.8" y1="300.9" x2="49.8" y2="328.8"/><line x1="74.9" y1="288.8" x2="38.2" y2="313.1"/><line x1="67.3" y1="275.9" x2="28.3" y2="296.4"/><line x1="60.9" y1="262.2" x2="20.2" y2="278.7"/><line x1="56.0" y1="248.0" x2="13.8" y2="260.4"/><line x1="52.5" y1="233.4" x2="9.3" y2="241.5"/><line x1="50.5" y1="218.5" x2="6.7" y2="222.2"/><line x1="50.0" y1="203.5" x2="6.0" y2="202.8"/><line x1="51.0" y1="188.5" x2="7.3" y2="183.4"/><line x1="53.5" y1="173.7" x2="10.6" y2="164.2"/><line x1="57.5" y1="159.2" x2="15.7" y2="145.4"/><line x1="62.9" y1="145.1" x2="22.7" y2="127.3"/><line x1="69.7" y1="131.7" x2="31.5" y2="109.9"/><line x1="77.8" y1="119.1" x2="41.9" y2="93.5"/><line x1="87.1" y1="107.3" x2="54.0" y2="78.3"/><line x1="97.5" y1="96.4" x2="67.5" y2="64.3"/><line x1="109.0" y1="86.7" x2="82.3" y2="51.8"/><line x1="121.4" y1="78.2" x2="98.4" y2="40.8"/><line x1="134.6" y1="71.0" x2="115.4" y2="31.4"/><line x1="148.4" y1="65.1" x2="133.3" y2="23.8"/><line x1="162.8" y1="60.7" x2="151.9" y2="18.1"/><line x1="177.5" y1="57.7" x2="170.9" y2="14.2"/><line x1="192.5" y1="56.2" x2="190.3" y2="12.2"/><line x1="207.5" y1="56.2" x2="209.7" y2="12.2"/><line x1="222.5" y1="57.7" x2="229.1" y2="14.2"/><line x1="237.2" y1="60.7" x2="248.1" y2="18.1"/><line x1="251.6" y1="65.1" x2="266.7" y2="23.8"/><line x1="265.4" y1="71.0" x2="284.6" y2="31.4"/><line x1="278.6" y1="78.2" x2="301.6" y2="40.8"/><line x1="291.0" y1="86.7" x2="317.7" y2="51.8"/><line x1="302.5" y1="96.4" x2="332.5" y2="64.3"/><line x1="312.9" y1="107.3" x2="346.0" y2="78.3"/><line x1="322.2" y1="119.1" x2="358.1" y2="93.5"/><line x1="330.3" y1="131.7" x2="368.5" y2="109.9"/><line x1="337.1" y1="145.1" x2="377.3" y2="127.3"/><line x1="342.5" y1="159.2" x2="384.3" y2="145.4"/><line x1="346.5" y1="173.7" x2="389.4" y2="164.2"/><line x1="349.0" y1="188.5" x2="392.7" y2="183.4"/><line class=r x1="350.0" y1="203.5" x2="394.0" y2="202.8"/><line class=r x1="349.5" y1="218.5" x2="393.3" y2="222.2"/><line class=r x1="347.5" y1="233.4" x2="390.7" y2="241.5"/><line class=r x1="344.0" y1="248.0" x2="386.2" y2="260.4"/><line class=r x1="339.1" y1="262.2" x2="379.8" y2="278.7"/><line class=r x1="332.7" y1="275.9" x2="371.7" y2="296.4"/><line class=r x1="325.1" y1="288.8" x2="361.8" y2="313.1"/><line class=r x1="316.2" y1="300.9" x2="350.2" y2="328.8"/><line class=r x1="306.1" y1="312.1" x2="337.2" y2="343.2"/></svg><span><svg viewBox="0 0 86 84" aria-hidden="true"><path d="M19.2 10L45.2 10L56.0 38L59.6 24L85.8 0L66.6 74L42.6 74L30.4 44L26.2 60L0.0 84z"/></svg><b id="mtxt">Arrancar</b><small id="msub">Púlsalo y pruébalo</small></span></button>
   </div>
@@ -308,7 +307,7 @@ footer .fin{font-size:37vw;line-height:.72;text-align:center;color:var(--ama);ma
     <h2 class="dorsal">Una app. Todo tu PC.</h2>
     <p class="sub">Sin anuncios, sin cuentas, y los ajustes se pueden deshacer.</p>
   </div>
-  <div class="abanico" id="abanico"><button type="button" class="lama abierta" aria-expanded="true"><svg viewBox="0 0 290 215" aria-hidden="true"><g stroke="currentColor" stroke-width="9" fill="none"><line x1="74.8" y1="175.2" x2="50.8" y2="199.2"/><line x1="65.5" y1="163.8" x2="37.4" y2="183.0"/><line x1="58.4" y1="151.0" x2="27.2" y2="164.5"/><line x1="53.9" y1="137.0" x2="20.7" y2="144.4"/><line x1="52.0" y1="122.5" x2="18.1" y2="123.5"/><line x1="53.0" y1="107.8" x2="19.4" y2="102.5"/><line x1="56.6" y1="93.6" x2="24.6" y2="82.1"/><line x1="62.9" y1="80.3" x2="33.6" y2="63.0"/><line x1="71.5" y1="68.4" x2="46.0" y2="45.9"/><line x1="82.2" y1="58.4" x2="61.4" y2="31.5"/><line x1="94.6" y1="50.5" x2="79.2" y2="20.2"/><line x1="108.2" y1="45.1" x2="98.8" y2="12.4"/><line x1="122.7" y1="42.3" x2="119.5" y2="8.5"/><line x1="137.3" y1="42.3" x2="140.5" y2="8.5"/><line x1="151.8" y1="45.1" x2="161.2" y2="12.4"/><line x1="165.4" y1="50.5" x2="180.8" y2="20.2"/><line x1="177.8" y1="58.4" x2="198.6" y2="31.5"/><line x1="188.5" y1="68.4" x2="214.0" y2="45.9"/><line x1="197.1" y1="80.3" x2="226.4" y2="63.0"/><line x1="203.4" y1="93.6" x2="235.4" y2="82.1"/><line x1="207.0" y1="107.8" x2="240.6" y2="102.5"/><line x1="208.0" y1="122.5" x2="241.9" y2="123.5"/><line x1="206.1" y1="137.0" x2="239.3" y2="144.4"/><line x1="201.6" y1="151.0" x2="232.8" y2="164.5"/><line x1="194.5" y1="163.8" x2="222.6" y2="183.0"/><line x1="185.2" y1="175.2" x2="209.2" y2="199.2"/></g><path transform="translate(92 78) scale(.88)" fill="currentColor" d="M19.2 10L45.2 10L56.0 38L59.6 24L85.8 0L66.6 74L42.6 74L30.4 44L26.2 60L0.0 84z"/></svg><span class="tit dorsal">Modo <br>juego</span><span class="txt">Energía a tope, sin grabación de fondo y la pantalla a sus Hz máximos. Con un clic o solo, al abrir un juego.</span></button><button type="button" class="lama" aria-expanded="false"><svg viewBox="0 0 290 215" aria-hidden="true"><g fill="currentColor"><path d="M19 161h15l-11 44h-15z"/><path d="M49 145h15l-16 60h-15z"/><path d="M72 153h15l-14 52h-15z"/><path d="M104 125h15l-21 80h-15z"/><path d="M133 109h15l-25 96h-15z"/><path d="M156 117h15l-23 88h-15z"/><path d="M190 83h15l-32 122h-15z"/><path d="M222 55h15l-39 150h-15z"/><path d="M254 29h15l-46 176h-15z"/><path d="M284 9h15l-51 196h-15z"/></g></svg><span class="tit dorsal">FPS <br>reales</span><span class="txt">Mide tu juego con y sin modo juego y te dice cuánto cambia y qué te frena. Con contador en pantalla.</span></button><button type="button" class="lama" aria-expanded="false"><svg viewBox="0 0 290 215" aria-hidden="true"><path d="M4 120l22-70 22 118 20-140 22 150 20-96 18 52 16-30 14 16h140" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="miter"/></svg><span class="tit dorsal">Menos <br>ping</span><span class="txt">Tu wifi no busca otras redes mientras juegas, y tus juegos van por delante de las descargas de tu PC.</span></button><button type="button" class="lama" aria-expanded="false"><svg viewBox="0 0 290 215" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="10"><path d="M10 50h270v120H40V30"/><path d="M80 175v24h110v-24"/><circle cx="105" cy="110" r="36"/><circle cx="210" cy="110" r="36"/></g><g fill="currentColor"><path d="M105 78l9 26 25 6-25 8-9 26-8-26-26-8 26-6zM210 78l9 26 25 6-25 8-9 26-8-26-26-8 26-6z"/></g></svg><span class="tit dorsal">NVIDIA <br>a punto</span><span class="txt">Máximo rendimiento, texturas más rápidas y menos retraso al apuntar. Solo en tus juegos.</span></button><button type="button" class="lama" aria-expanded="false"><svg viewBox="0 0 290 215" aria-hidden="true"><path d="M4 160h90l22-20 26-122 30 180 18-52 12 14h84" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="miter"/><circle cx="142" cy="20" r="0" fill="currentColor"/></svg><span class="tit dorsal">Caza <br>tirones</span><span class="txt">Cuando el juego se atasca, mira qué pasaba en tu PC en ese segundo y te dice cómo evitarlo.</span></button><button type="button" class="lama" aria-expanded="false"><svg viewBox="0 0 290 215" aria-hidden="true"><g fill="currentColor"><path d="M18 20h46l-12 48h-46z"/><path d="M84 20h46l-12 48h-46z" opacity=".28"/><path d="M150 20h46l-12 48h-46z"/><path d="M216 20h46l-12 48h-46z"/><path d="M18 82h46l-12 48h-46z" opacity=".28"/><path d="M84 82h46l-12 48h-46z"/><path d="M150 82h46l-12 48h-46z" opacity=".28"/><path d="M216 82h46l-12 48h-46z" opacity=".28"/><path d="M18 144h46l-12 48h-46z"/><path d="M84 144h46l-12 48h-46z" opacity=".28"/><path d="M150 144h46l-12 48h-46z" opacity=".28"/><path d="M216 144h46l-12 48h-46z"/></g></svg><span class="tit dorsal">PC <br>ligero</span><span class="txt">Fuera anuncios, widgets y archivos basura. Y una revisión que encuentra RAM lenta o drivers viejos.</span></button></div>
+  <div class="abanico" id="abanico"><button type="button" class="lama abierta" aria-expanded="true"><svg viewBox="0 0 290 215" aria-hidden="true"><g stroke="currentColor" stroke-width="9" fill="none"><line x1="74.8" y1="175.2" x2="50.8" y2="199.2"/><line x1="65.5" y1="163.8" x2="37.4" y2="183.0"/><line x1="58.4" y1="151.0" x2="27.2" y2="164.5"/><line x1="53.9" y1="137.0" x2="20.7" y2="144.4"/><line x1="52.0" y1="122.5" x2="18.1" y2="123.5"/><line x1="53.0" y1="107.8" x2="19.4" y2="102.5"/><line x1="56.6" y1="93.6" x2="24.6" y2="82.1"/><line x1="62.9" y1="80.3" x2="33.6" y2="63.0"/><line x1="71.5" y1="68.4" x2="46.0" y2="45.9"/><line x1="82.2" y1="58.4" x2="61.4" y2="31.5"/><line x1="94.6" y1="50.5" x2="79.2" y2="20.2"/><line x1="108.2" y1="45.1" x2="98.8" y2="12.4"/><line x1="122.7" y1="42.3" x2="119.5" y2="8.5"/><line x1="137.3" y1="42.3" x2="140.5" y2="8.5"/><line x1="151.8" y1="45.1" x2="161.2" y2="12.4"/><line x1="165.4" y1="50.5" x2="180.8" y2="20.2"/><line x1="177.8" y1="58.4" x2="198.6" y2="31.5"/><line x1="188.5" y1="68.4" x2="214.0" y2="45.9"/><line x1="197.1" y1="80.3" x2="226.4" y2="63.0"/><line x1="203.4" y1="93.6" x2="235.4" y2="82.1"/><line x1="207.0" y1="107.8" x2="240.6" y2="102.5"/><line x1="208.0" y1="122.5" x2="241.9" y2="123.5"/><line x1="206.1" y1="137.0" x2="239.3" y2="144.4"/><line x1="201.6" y1="151.0" x2="232.8" y2="164.5"/><line x1="194.5" y1="163.8" x2="222.6" y2="183.0"/><line x1="185.2" y1="175.2" x2="209.2" y2="199.2"/></g><path transform="translate(92 78) scale(.88)" fill="currentColor" d="M19.2 10L45.2 10L56.0 38L59.6 24L85.8 0L66.6 74L42.6 74L30.4 44L26.2 60L0.0 84z"/></svg><span class="tit dorsal">Modo <br>juego</span><span class="txt">Energía a tope, sin grabación de fondo y la pantalla a sus Hz máximos. Con un clic o solo, al abrir un juego.</span></button><button type="button" class="lama" aria-expanded="false"><svg viewBox="0 0 290 215" aria-hidden="true"><g fill="currentColor"><path d="M19 161h15l-11 44h-15z"/><path d="M49 145h15l-16 60h-15z"/><path d="M72 153h15l-14 52h-15z"/><path d="M104 125h15l-21 80h-15z"/><path d="M133 109h15l-25 96h-15z"/><path d="M156 117h15l-23 88h-15z"/><path d="M190 83h15l-32 122h-15z"/><path d="M222 55h15l-39 150h-15z"/><path d="M254 29h15l-46 176h-15z"/><path d="M284 9h15l-51 196h-15z"/></g></svg><span class="tit dorsal">Contador <br>de FPS</span><span class="txt">Tus FPS reales en una esquina de la pantalla mientras juegas. Se muestra y se oculta con un atajo.</span></button><button type="button" class="lama" aria-expanded="false"><svg viewBox="0 0 290 215" aria-hidden="true"><path d="M4 120l22-70 22 118 20-140 22 150 20-96 18 52 16-30 14 16h140" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="miter"/></svg><span class="tit dorsal">Menos <br>ping</span><span class="txt">Tu wifi no busca otras redes mientras juegas, y tus juegos van por delante de las descargas de tu PC.</span></button><button type="button" class="lama" aria-expanded="false"><svg viewBox="0 0 290 215" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="10"><path d="M10 50h270v120H40V30"/><path d="M80 175v24h110v-24"/><circle cx="105" cy="110" r="36"/><circle cx="210" cy="110" r="36"/></g><g fill="currentColor"><path d="M105 78l9 26 25 6-25 8-9 26-8-26-26-8 26-6zM210 78l9 26 25 6-25 8-9 26-8-26-26-8 26-6z"/></g></svg><span class="tit dorsal">NVIDIA <br>a punto</span><span class="txt">Máximo rendimiento, menos retraso al apuntar y, si quieres, sin V-Sync. Solo en tus juegos.</span></button><button type="button" class="lama" aria-expanded="false"><svg viewBox="0 0 290 215" aria-hidden="true"><path d="M4 160h90l22-20 26-122 30 180 18-52 12 14h84" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="miter"/><circle cx="142" cy="20" r="0" fill="currentColor"/></svg><span class="tit dorsal">Nada <br>de fondo</span><span class="txt">Los programas que tienes abiertos dejan sitio al juego. Y si uno se pone a gastar, le baja la prioridad.</span></button><button type="button" class="lama" aria-expanded="false"><svg viewBox="0 0 290 215" aria-hidden="true"><g fill="currentColor"><path d="M18 20h46l-12 48h-46z"/><path d="M84 20h46l-12 48h-46z" opacity=".28"/><path d="M150 20h46l-12 48h-46z"/><path d="M216 20h46l-12 48h-46z"/><path d="M18 82h46l-12 48h-46z" opacity=".28"/><path d="M84 82h46l-12 48h-46z"/><path d="M150 82h46l-12 48h-46z" opacity=".28"/><path d="M216 82h46l-12 48h-46z" opacity=".28"/><path d="M18 144h46l-12 48h-46z"/><path d="M84 144h46l-12 48h-46z" opacity=".28"/><path d="M150 144h46l-12 48h-46z" opacity=".28"/><path d="M216 144h46l-12 48h-46z"/></g></svg><span class="tit dorsal">Qué te <br>frena</span><span class="txt">Revisa la BIOS, la RAM, la pantalla y los controladores, y te explica cómo arreglar lo que falla.</span></button></div>
 </section>
 
 <section id="tope" class="tope">
@@ -322,25 +321,25 @@ footer .fin{font-size:37vw;line-height:.72;text-align:center;color:var(--ama);ma
   </div>
 </section>
 
-<section id="afinador">
+<section id="frena">
   <div class="cont dos">
     <div>
-      <h2 class="dorsal">Afinado para tu PC</h2>
-      <p class="sub" style="margin-bottom:34px">El mismo ajuste puede dar FPS en un PC y quitarlos en otro. Nitrak no lo supone: lo prueba mientras juegas.</p>
+      <h2 class="dorsal">Qué te frena</h2>
+      <p class="sub" style="margin-bottom:34px">A veces los FPS que faltan no están en Windows: están en la BIOS o en cómo está puesta la pantalla. Nitrak lo mira por ti.</p>
       <ol class="fases">
-        <li><div><b>Pulsa «Afinar» en plena partida</b><span>Quita y pone el modo juego varias veces y compara tus FPS.</span></div></li>
-        <li><div><b>Si algo resta, busca el culpable</b><span>Prueba los ajustes de uno en uno y descarta lo que solo es casualidad.</span></div></li>
-        <li><div><b>Apaga solo lo que sobra</b><span>Se queda lo que te sirve. Y si no notas diferencia, te lo dice.</span></div></li>
+        <li><div><b>Revisa tu PC</b><span>RAM, Resizable BAR, hercios, controladores, disco y fallos de hardware.</span></div></li>
+        <li><div><b>Te da una nota</b><span>Con lo que está bien y lo que se puede mejorar, sin alarmarte por avisos normales.</span></div></li>
+        <li><div><b>Lo arregla o te enseña</b><span>Lo que es de Windows lo cambia él. Lo de la BIOS te lo explica paso a paso.</span></div></li>
       </ol>
     </div>
     <div class="demo" id="demo" aria-label="Demostración animada con datos de ejemplo" role="img">
-      <div class="cab"><span>Afinar mi juego</span><span>Demostración, datos de ejemplo</span></div>
-      <div class="fps"><span id="dfps">193</span><small>FPS</small></div>
-      <div class="estado" id="destado">Con todos los ajustes puestos</div>
-      <div class="prueba"><b>Plan de alto rendimiento</b><em></em><i></i></div>
-      <div class="prueba"><b>Prioridad alta para el juego</b><em></em><i></i></div>
-      <div class="prueba"><b>Programas de fondo en eficiencia</b><em></em><i></i></div>
-      <div class="prueba"><b>Todos los núcleos despiertos</b><em></em><i></i></div>
+      <div class="cab"><span>Qué te frena</span><span>Demostración, datos de ejemplo</span></div>
+      <div class="fps"><span id="dfps">100</span><small>de 100</small></div>
+      <div class="estado" id="destado">Revisando tu PC…</div>
+      <div class="prueba"><b>Velocidad de la RAM</b><em></em><i></i></div>
+      <div class="prueba"><b>Resizable BAR</b><em></em><i></i></div>
+      <div class="prueba"><b>Hercios de la pantalla</b><em></em><i></i></div>
+      <div class="prueba"><b>Controlador de la gráfica</b><em></em><i></i></div>
     </div>
   </div>
 </section>
@@ -349,7 +348,7 @@ footer .fin{font-size:37vw;line-height:.72;text-align:center;color:var(--ama);ma
   <div class="cont dos">
     <div>
       <h2 class="dorsal">Mírala funcionando</h2>
-      <p class="sub" style="margin-bottom:0">Medio minuto de la app en marcha: el modo juego, los ajustes, los FPS y el ping. Los resultados que salen son de ejemplo.</p>
+      <p class="sub" style="margin-bottom:0">La app en marcha: el modo juego, los ajustes, qué te frena y el ping. Los datos que salen son de ejemplo.</p>
     </div>
     <video class="movil" controls playsinline preload="none" poster="video/nitrak.webp" width="720" height="1280" aria-label="Vídeo de Nitrak en marcha"><source src="video/nitrak.mp4" type="video/mp4"></video>
   </div>
@@ -358,8 +357,8 @@ footer .fin{font-size:37vw;line-height:.72;text-align:center;color:var(--ama);ma
 <section id="recorrido" class="escena">
   <div class="cont">
     <div class="cab2"><h2 class="dorsal">Mírala por dentro</h2><p class="sub">Capturas reales de la app, con datos de ejemplo.</p></div>
-    <div class="pestañas" role="tablist" aria-label="Páginas de Nitrak"><button role="tab" id="t-inicio" aria-controls="p-inicio" aria-selected="true">Inicio</button><button role="tab" id="t-afinar" aria-controls="p-afinar" aria-selected="false" tabindex=-1>Afinar mi juego</button><button role="tab" id="t-fps" aria-controls="p-fps" aria-selected="false" tabindex=-1>Medir FPS</button><button role="tab" id="t-tirones" aria-controls="p-tirones" aria-selected="false" tabindex=-1>Cazatirones</button></div>
-    <div class="recorrido" role="tabpanel" id="p-inicio" aria-labelledby="t-inicio"><div class="marco"><img src="img/menu.webp" alt="Pantalla de inicio de Nitrak con el modo juego puesto" width="1000" height="720" loading="lazy"></div><div class="pie"><h3 class="dorsal">Todo a la vista</h3><p>El botón del modo juego y tu procesador, tu gráfica NVIDIA y tu memoria en directo.</p></div></div><div class="recorrido" role="tabpanel" id="p-afinar" aria-labelledby="t-afinar" hidden><div class="marco"><img src="img/afinar.webp" alt="Página Afinar mi juego con un ajuste apagado" width="1000" height="720" loading="lazy"></div><div class="pie"><h3 class="dorsal">Qué te sirve y qué no</h3><p>Cada ajuste con sus FPS sin él y con él. Lo que resta se apaga, y lo puedes volver a encender.</p></div></div><div class="recorrido" role="tabpanel" id="p-fps" aria-labelledby="t-fps" hidden><div class="marco"><img src="img/fps.webp" alt="Página Medir FPS con la comparación sin y con modo juego" width="1000" height="720" loading="lazy"></div><div class="pie"><h3 class="dorsal">Números que se entienden</h3><p>FPS de media y en los peores momentos, si aprovechas tu pantalla y qué te frena.</p></div></div><div class="recorrido" role="tabpanel" id="p-tirones" aria-labelledby="t-tirones" hidden><div class="marco"><img src="img/cazatirones.webp" alt="Página Cazatirones con una partida de ejemplo" width="1000" height="720" loading="lazy"></div><div class="pie"><h3 class="dorsal">El culpable, con nombre</h3><p>Qué coincidió con cada tirón, cuántas veces y qué puedes hacer para evitarlo.</p></div></div>
+    <div class="pestañas" role="tablist" aria-label="Páginas de Nitrak"><button role="tab" id="t-inicio" aria-controls="p-inicio" aria-selected="true">Inicio</button><button role="tab" id="t-ajustes" aria-controls="p-ajustes" aria-selected="false" tabindex=-1>Ajustes</button><button role="tab" id="t-rev" aria-controls="p-rev" aria-selected="false" tabindex=-1>Qué te frena</button><button role="tab" id="t-ping" aria-controls="p-ping" aria-selected="false" tabindex=-1>Ping</button></div>
+    <div class="recorrido" role="tabpanel" id="p-inicio" aria-labelledby="t-inicio"><div class="marco"><img src="img/menu.webp" alt="Pantalla de inicio de Nitrak con el modo juego puesto" width="1000" height="720" loading="lazy"></div><div class="pie"><h3 class="dorsal">Todo a la vista</h3><p>El botón del modo juego y tu procesador, tu gráfica NVIDIA y tu memoria en directo.</p></div></div><div class="recorrido" role="tabpanel" id="p-ajustes" aria-labelledby="t-ajustes" hidden><div class="marco"><img src="img/ajustes.webp" alt="Página de ajustes de la gráfica" width="1000" height="720" loading="lazy"></div><div class="pie"><h3 class="dorsal">Tú eliges qué se pone</h3><p>Cada ajuste explica qué hace. Se encienden de uno en uno, o todos con «Poner a tope».</p></div></div><div class="recorrido" role="tabpanel" id="p-rev" aria-labelledby="t-rev" hidden><div class="marco"><img src="img/frena.webp" alt="Página Qué te frena con tres cosas por mejorar" width="1000" height="720" loading="lazy"></div><div class="pie"><h3 class="dorsal">Lo que quita FPS de verdad</h3><p>RAM por debajo de su velocidad, Resizable BAR apagado o la pantalla a 60 Hz, con su solución.</p></div></div><div class="recorrido" role="tabpanel" id="p-ping" aria-labelledby="t-ping" hidden><div class="marco"><img src="img/ping.webp" alt="Página Menos ping con los ajustes de red" width="1000" height="720" loading="lazy"></div><div class="pie"><h3 class="dorsal">Sin saltos por tu PC</h3><p>Tarjeta de red y wifi sin ahorro de energía, y tus juegos los primeros en la red.</p></div></div>
   </div>
 </section>
 
@@ -370,10 +369,9 @@ footer .fin{font-size:37vw;line-height:.72;text-align:center;color:var(--ama);ma
       <div class="teclas" aria-hidden="true"><div class="tecla">Ctrl</div><div class="tecla">Alt</div><div class="tecla" id="letra">B</div></div>
     </div>
     <div>
-      <p class="sub" style="margin-bottom:22px">Tres atajos, y los puedes cambiar por los tuyos.</p>
+      <p class="sub" style="margin-bottom:22px">Dos atajos, y los puedes cambiar por los tuyos.</p>
       <div class="ordenes" id="ordenes">
         <button type="button" aria-pressed="true" data-t="B"><kbd>B</kbd><span><b>Modo juego</b><span>Lo activa o lo quita.</span></span></button>
-        <button type="button" aria-pressed="false" data-t="F"><kbd>F</kbd><span><b>Medir FPS</b><span>Mide 30 segundos de tu partida.</span></span></button>
         <button type="button" aria-pressed="false" data-t="C"><kbd>C</kbd><span><b>Contador en pantalla</b><span>Muestra u oculta los FPS.</span></span></button>
       </div>
     </div>
@@ -395,12 +393,11 @@ footer .fin{font-size:37vw;line-height:.72;text-align:center;color:var(--ama);ma
           <li>Modo juego con un clic, o automático al abrir un juego</li>
           <li>Todo a tope: un botón para exprimir FPS y ping</li>
           <li>Más de 30 ajustes para subir FPS y bajar el ping</li>
-          <li>FPS reales, contador en pantalla y resumen de cada partida</li>
-          <li>Afinador: apaga lo que en tu PC resta FPS</li>
-          <li>Cazatirones con causas y consejos</li>
-          <li>Revisión del PC, limpieza y Windows ligero</li>
-          <li>Wifi, tarjeta de red y DNS: menos ping y menos saltos</li>
-          <li>NVIDIA: rendimiento, texturas y baja latencia</li>
+          <li>Contador de FPS en pantalla</li>
+          <li>Qué te frena: BIOS, RAM, pantalla y controladores</li>
+          <li>Programas de fondo frenados mientras juegas</li>
+          <li>Wifi y tarjeta de red: menos ping y menos saltos</li>
+          <li>NVIDIA: rendimiento, baja latencia y sin V-Sync</li>
           <li>Modo streamer y perfiles por juego</li>
           <li>Todo se puede deshacer</li>
         </ul>
@@ -425,10 +422,10 @@ footer .fin{font-size:37vw;line-height:.72;text-align:center;color:var(--ama);ma
     <div>
     <details><summary>¿Nitrak es Brío?</summary><p>Sí. Es la misma app con otro nombre y otro diseño. Si ya compraste Brío, tu clave funciona igual y la app se actualiza sola.</p></details>
     <details><summary>¿Es seguro? ¿Puedo volver atrás?</summary><p>Sí. Nitrak guarda cómo estaba cada ajuste antes de cambiarlo y el botón «Deshacer todos los cambios» lo deja todo igual. Además, la primera vez pide a Windows un punto de restauración. No toca tus archivos ni tus partidas guardadas.</p></details>
-    <details><summary>¿Cuántos FPS voy a ganar?</summary><p>Depende de tu PC: en uno potente o ya bien configurado puede que nada, y algún ajuste puede incluso restar; en uno con el plan «Equilibrado», programas de fondo o la pantalla a 60 Hz, bastante más. Por eso Nitrak mide tus FPS de verdad, con y sin modo juego, en vez de prometerte un número. Y con «Afinar mi juego» encuentra qué ajuste no te ayuda y lo apaga.</p></details>
+    <details><summary>¿Cuántos FPS voy a ganar?</summary><p>Depende de tu PC. En uno potente o ya bien configurado puede que nada; en uno con el plan «Equilibrado», programas de fondo, la RAM lenta o la pantalla a 60 Hz, bastante más. Por eso no te prometemos un número. Si algún ajuste no te va bien, lo apagas y todo vuelve a como estaba.</p></details>
     <details><summary>Windows dice «Windows protegió su PC». ¿Qué hago?</summary><p>Sale con apps nuevas que aún no tienen firma de pago. Pulsa «Más información» y luego «Ejecutar de todas formas». Nitrak pide permiso de administrador porque cambia ajustes de Windows.</p></details>
     <details><summary>¿Hay que instalar algo?</summary><p>No. Descomprime el .zip y abre Nitrak.exe. Necesita Windows 10 u 11 (ya trae todo lo que hace falta).</p></details>
-    <details><summary>¿Nitrak envía mis datos a algún sitio?</summary><p>No. Todo lo que mide se queda en tu PC. Mientras juegas no envía nada. Solo se conecta para mirar si hay una versión nueva, y eso lo puedes apagar, o para probar qué DNS va más rápido cuando tú lo pides.</p></details>
+    <details><summary>¿Nitrak envía mis datos a algún sitio?</summary><p>No. Todo lo que mide se queda en tu PC. Mientras juegas no envía nada. Solo se conecta para mirar si hay una versión nueva, y eso lo puedes apagar.</p></details>
     <details><summary>¿Es una suscripción?</summary><p>No: pagas una vez y es tuyo. Las mejoras que lleguen después funcionan con la misma clave.</p></details>
     <details><summary>¿Hay versión gratis o de prueba?</summary><p>No. Nitrak es de pago y viene completo. Sin una clave solo se abre la pantalla para activarlo.</p></details>
     <details><summary>Usaba la versión gratis. ¿Qué pasa ahora?</summary><p>Al actualizarse te pedirá una clave. Si no quieres comprarla, en esa misma pantalla puedes dejar Windows como estaba antes de usar Nitrak.</p></details>
@@ -502,21 +499,19 @@ const quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
 })();
 // Solo se mueve lo que se está viendo: así la web tampoco gasta de más
 function mientrasSeVe(el,f){let id=0;const o=new IntersectionObserver(l=>{const s=l[0].isIntersecting;if(s&&!id)id=setInterval(()=>{if(!document.hidden)f()},100);else if(!s){clearInterval(id);id=0}});o.observe(el)}
-// Demostración del Afinador
+// Demostración de «Qué te frena»
 (function(){
-  const demo=document.getElementById("demo"),filas=[...demo.querySelectorAll(".prueba")],fps=document.getElementById("dfps"),est=document.getElementById("destado");
-  const plan=[["si","Te sirve"],["no","Apagado"],["","No se nota"],["si","Te sirve"]];
-  function fin(i){filas[i].classList.remove("va");if(plan[i][0])filas[i].classList.add(plan[i][0]);filas[i].querySelector("em").textContent=plan[i][1];filas[i].style.setProperty("--p",1)}
-  function final(){est.textContent="Listo: 1 ajuste te restaba y ya está apagado";fps.textContent=212;fps.className="verde"}
+  const demo=document.getElementById("demo"),filas=[...demo.querySelectorAll(".prueba")],num=document.getElementById("dfps"),est=document.getElementById("destado");
+  const plan=[["no","A 2133 de 3200 MHz",15],["no","Apagado",8],["no","A 60 de 144 Hz",15],["si","Al día",0]];
+  function fin(i){filas[i].classList.remove("va");filas[i].classList.add(plan[i][0]);filas[i].querySelector("em").textContent=plan[i][1];filas[i].style.setProperty("--p",1);num.textContent=100-plan.slice(0,i+1).reduce((s,p)=>s+p[2],0)}
+  function final(){est.textContent="Hay 3 cosas que mejorar, y te dice cómo"}
   if(quieto){plan.forEach((_,i)=>fin(i));final();return}
-  let t=0;const PASO=22,ANTES=12,ESPERA=55;
+  let t=0;const PASO=14,ANTES=8,ESPERA=60;
   mientrasSeVe(demo,()=>{
-    if(t===0){filas.forEach(f=>{f.className="prueba";f.style.setProperty("--p",0);f.querySelector("em").textContent=""});est.textContent="Con todos los ajustes puestos";fps.className=""}
+    if(t===0){filas.forEach(f=>{f.className="prueba";f.style.setProperty("--p",0);f.querySelector("em").textContent=""});est.textContent="Revisando tu PC…";num.textContent=100}
     const q=t-ANTES,i=Math.floor(q/PASO);
-    if(q<0)fps.textContent=193+(t%3);
-    else if(i<4){const p=(q%PASO+1)/PASO;filas[i].classList.add("va");filas[i].style.setProperty("--p",p);
-      filas[i].querySelector("em").textContent="Probando…";est.textContent=`Probando el ajuste ${i+1} de 4: lo quita y lo pone`;fps.textContent=(p*4%2<1?205:i===1?191:i===2?205:209)+(t%3);if(p>=1)fin(i)}
-    else final();
+    if(q>=0&&i<4){const p=(q%PASO+1)/PASO;filas[i].classList.add("va");filas[i].style.setProperty("--p",p);filas[i].querySelector("em").textContent="Mirando…";if(p>=1)fin(i)}
+    else if(q>=0)final();
     t=(t+1)%(ANTES+PASO*4+ESPERA);
   });
 })();
