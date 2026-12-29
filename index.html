@@ -151,6 +151,7 @@ p{text-wrap:pretty}
 .demo .fps small{font-size:44px}
 
 /* La app en grande */
+.movil{display:block;width:min(340px,100%);height:auto;margin:auto;background:#000;border:8px solid #000;outline:2px solid #2e2e31}
 .escena{position:relative;isolation:isolate;padding-bottom:90px;overflow:hidden}
 .escena::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:420px;height:420px;background:var(--ama);transform:skewY(-5deg)}
 .pestañas{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:26px}
@@ -341,6 +342,16 @@ footer .fin{font-size:37vw;line-height:.72;text-align:center;color:var(--ama);ma
       <div class="prueba"><b>Programas de fondo en eficiencia</b><em></em><i></i></div>
       <div class="prueba"><b>Todos los núcleos despiertos</b><em></em><i></i></div>
     </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="cont dos">
+    <div>
+      <h2 class="dorsal">Mírala funcionando</h2>
+      <p class="sub" style="margin-bottom:0">Medio minuto de la app en marcha: el modo juego, los ajustes, los FPS y el ping. Los resultados que salen son de ejemplo.</p>
+    </div>
+    <video class="movil" controls playsinline preload="none" poster="video/nitrak.webp" width="720" height="1280" aria-label="Vídeo de Nitrak en marcha"><source src="video/nitrak.mp4" type="video/mp4"></video>
   </div>
 </section>
 
